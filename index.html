@@ -1,0 +1,2968 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>OurMoments Studio — Personalized Interactive Birthday Experiences (₹99)</title>
+    <meta name="description"
+        content="Create an unforgettable 7-stage interactive birthday website with Cupid's bow, blow-out birthday cake, poppable balloons, gold scratch card, fairy-light photos & wax-sealed letter for just ₹99." />
+    <meta property="og:title" content="A Special Interactive Birthday Surprise 🎂✨" />
+    <meta property="og:description"
+        content="Tap to shoot Cupid's arrow, blow out your birthday cake, pop balloons & open your wax-sealed letter!" />
+    <meta property="og:type" content="website" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Supabase JS SDK v2 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Razorpay Checkout JS SDK -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans, Playfair Display & Caveat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        hand: ['"Caveat"', 'cursive'],
+                    },
+                    colors: {
+                        cream: '#FDF8F4',
+                        peach: {
+                            50: '#FFFBF8',
+                            100: '#FCE8DC',
+                            200: '#F7D2BC',
+                            300: '#EFB391',
+                        },
+                        terracotta: {
+                            500: '#DC6339',
+                            600: '#C85228',
+                            700: '#A63F1B',
+                        },
+                        espresso: {
+                            700: '#5C3D2E',
+                            800: '#42291E',
+                            900: '#2C1A12',
+                        },
+                        gold: {
+                            400: '#E5C158',
+                            500: '#D4AF37',
+                            600: '#B59224',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100%;
+            background-color: #FDF8F4;
+            color: #2C1A12;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #FCE8DC;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(200, 82, 40, 0.35);
+            border-radius: 9999px;
+        }
+
+        /* Velvet Crimson Grid Splash */
+        .velvet-crimson {
+            background-color: #9F1239;
+            background-image:
+                radial-gradient(circle at 50% 28%, rgba(225, 29, 72, 0.92), rgba(76, 5, 25, 0.98)),
+                linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+            background-size: 100% 100%, 34px 34px, 34px 34px;
+        }
+
+        /* Warm Cream & Peach Gradient */
+        .warm-cream-bg {
+            background: radial-gradient(circle at 50% 20%, #FFFDFB 0%, #FDF8F4 55%, #FCE8DC 100%);
+        }
+
+        /* Deep Romantic Twilight */
+        .twilight-romance {
+            background: radial-gradient(circle at 50% 22%, #3B1D2A 0%, #221018 62%, #13070C 100%);
+        }
+
+        /* Keyframe Animations */
+        @keyframes floatGentle {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-12px) rotate(2.5deg);
+            }
+        }
+
+        @keyframes heartbeatGlow {
+
+            0%,
+            100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 18px rgba(225, 29, 72, 0.5));
+            }
+
+            50% {
+                transform: scale(1.07);
+                filter: drop-shadow(0 0 34px rgba(225, 29, 72, 0.85));
+            }
+        }
+
+        @keyframes flickerFlame {
+            0% {
+                transform: scale(1, 1) rotate(-2deg);
+                opacity: 0.95;
+            }
+
+            33% {
+                transform: scale(1.08, 0.93) rotate(2deg);
+                opacity: 1;
+            }
+
+            66% {
+                transform: scale(0.94, 1.07) rotate(-1.5deg);
+                opacity: 0.9;
+            }
+
+            100% {
+                transform: scale(1.04, 0.96) rotate(2.5deg);
+                opacity: 1;
+            }
+        }
+
+        @keyframes smokeRise {
+            0% {
+                opacity: 0.85;
+                transform: translateY(0) scale(0.9);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-28px) scale(1.35);
+            }
+        }
+
+        @keyframes popEntrance {
+            0% {
+                opacity: 0;
+                transform: scale(0.92) translateY(14px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes swayPolaroid {
+
+            0%,
+            100% {
+                transform: rotate(var(--rot, -2deg)) translateY(0px);
+            }
+
+            50% {
+                transform: rotate(calc(var(--rot, -2deg) * -0.75)) translateY(5px);
+            }
+        }
+
+        @keyframes shimmerGold {
+            0% {
+                background-position: -200% center;
+            }
+
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        .animate-float {
+            animation: floatGentle 4.2s ease-in-out infinite;
+        }
+
+        .animate-heart-glow {
+            animation: heartbeatGlow 2.3s ease-in-out infinite;
+        }
+
+        .animate-flame {
+            animation: flickerFlame 0.75s infinite alternate ease-in-out;
+            transform-origin: bottom center;
+        }
+
+        .animate-smoke {
+            animation: smokeRise 2.2s ease-out infinite;
+        }
+
+        .animate-pop {
+            animation: popEntrance 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .polaroid-card {
+            animation: swayPolaroid 4.8s ease-in-out infinite;
+        }
+
+        .gold-badge {
+            background: linear-gradient(90deg, #D4AF37 0%, #F7E08B 50%, #D4AF37 100%);
+            background-size: 200% auto;
+            animation: shimmerGold 3.5s linear infinite;
+        }
+
+        /* Envelope 3D Flap */
+        .env-flap {
+            transform-origin: top center;
+            transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .env-opened .env-flap {
+            transform: rotateX(180deg);
+        }
+
+        /* Lined Stationery */
+        .stationery-paper {
+            background-color: #FFFDF9;
+            background-image: repeating-linear-gradient(to bottom,
+                    transparent 0px,
+                    transparent 27px,
+                    rgba(200, 82, 40, 0.14) 28px);
+            line-height: 28px;
+        }
+
+        /* Mobile App Frame on Desktop for Celebration Mode */
+        @media (min-width: 640px) {
+            .celebration-shell {
+                max-width: 440px;
+                height: 88vh;
+                max-height: 820px;
+                border-radius: 36px;
+                box-shadow: 0 28px 70px -15px rgba(44, 26, 18, 0.38), 0 0 0 8px rgba(255, 255, 255, 0.85);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-cream text-espresso-900 selection:bg-terracotta-600 selection:text-white">
+
+    <!-- Global Confetti & Floating Hearts Canvas -->
+    <canvas id="global-fx-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+    <!-- Toast Notification Banner (Replaces alert()) -->
+    <div id="toast-banner"
+        class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-sm w-[92%] px-4 py-3 rounded-2xl bg-espresso-900 text-white text-xs sm:text-sm font-bold shadow-2xl border border-amber-300/30 flex items-center justify-between gap-3 animate-pop">
+        <span id="toast-message">Notification</span>
+        <button onclick="hideToast()"
+            class="text-amber-300 hover:text-white text-xs font-extrabold px-2 py-1">✕</button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TOP PERSISTENT NAVIGATION BAR (SWITCH STOREFRONT <-> LIVE PREVIEW)    -->
+    <!-- ===================================================================== -->
+    <nav id="main-navbar"
+        class="sticky top-0 z-40 w-full bg-cream/90 backdrop-blur-md border-b border-peach-200/80 px-3 sm:px-6 py-2.5">
+        <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
+            <!-- Brand Logo -->
+            <button onclick="switchAppMode('storefront')" class="flex items-center gap-2 text-left group">
+                <span
+                    class="w-9 h-9 rounded-xl bg-terracotta-600 text-white flex items-center justify-center text-lg shadow-sm group-hover:scale-105 transition">
+                    🎁
+                </span>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <span
+                            class="font-serif font-extrabold text-base sm:text-lg tracking-tight text-espresso-900">OurMoments</span>
+                        <span
+                            class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-peach-100 text-terracotta-700 text-[10px] font-extrabold uppercase tracking-wider">Studio</span>
+                    </div>
+                    <p class="text-[10px] text-espresso-700/75 hidden sm:block">Interactive Memory Gifts • ₹99</p>
+                </div>
+            </button>
+
+            <!-- Mode Switcher Pills -->
+            <div class="flex items-center bg-peach-100/90 p-1 rounded-full border border-peach-200 shadow-inner">
+                <button id="nav-btn-storefront" onclick="switchAppMode('storefront')"
+                    class="px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold transition bg-terracotta-600 text-white shadow-sm">
+                    ✨ Create &amp; Buy (₹99)
+                </button>
+                <button id="nav-btn-preview" onclick="switchAppMode('preview')"
+                    class="px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition text-espresso-800 hover:text-terracotta-700 flex items-center gap-1.5">
+                    <span>🎂 Live Preview</span>
+                    <span class="hidden md:inline text-[11px] opacity-80">(<span class="recipient-name">NIRUJA</span>'s
+                        Card)</span>
+                </button>
+            </div>
+
+            <!-- Right Controls: Platform Config & Sound -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <button onclick="openConfigModal()"
+                    class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-full bg-white hover:bg-peach-50 text-espresso-800 border border-peach-200 text-xs font-extrabold shadow-sm transition flex items-center gap-1"
+                    title="Configure Supabase & Razorpay Keys">
+                    <span>⚙️</span>
+                    <span class="hidden md:inline">Platform Config</span>
+                    <span id="backend-status-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+                </button>
+
+                <button id="global-sound-btn" onclick="toggleAudio()" aria-label="Toggle Background Music & SFX"
+                    class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-peach-100 hover:bg-peach-200 text-espresso-900 flex items-center justify-center border border-peach-200 transition shadow-sm"
+                    title="Toggle Music & Sound Effects">
+                    <span id="sound-icon-on" class="text-base">🔊</span>
+                    <span id="sound-icon-off" class="text-base hidden">🔇</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW A: COMMERCIAL SAAS STOREFRONT & 5-STEP BUILDER (₹99)             -->
+    <!-- ===================================================================== -->
+    <div id="view-storefront" class="w-full pb-12">
+
+        <!-- HERO SECTION -->
+        <section
+            class="relative overflow-hidden pt-8 pb-10 sm:pt-12 sm:pb-14 px-4 sm:px-6 warm-cream-bg border-b border-peach-200/70">
+            <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Hero Copy -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-4">
+                    <div
+                        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-peach-100 border border-peach-200 text-terracotta-700 text-xs font-extrabold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                        <span>Over 14,800+ Birthday Surprises Sent Across India 🇮🇳</span>
+                    </div>
+
+                    <h1 class="font-serif font-extrabold text-3xl sm:text-5xl text-espresso-900 leading-[1.12]">
+                        Don’t send a boring text.<br />
+                        Send a <span class="text-terracotta-600 italic">7-stage interactive</span> birthday world.
+                    </h1>
+
+                    <p class="text-sm sm:text-base text-espresso-700 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Build a personalized web experience in 2 minutes—complete with Cupid’s arrow, a cake they can
+                        blow out &amp; slice, 5 poppable love balloons, a gold scratch card, fairy-light photos, and a
+                        wax-sealed letter.
+                    </p>
+
+                    <!-- Pricing & CTA Row -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+                        <a href="#builder-workbench"
+                            class="w-full sm:w-auto px-7 py-4 rounded-full bg-terracotta-600 hover:bg-terracotta-700 text-white font-extrabold text-base shadow-lg shadow-terracotta-600/25 transition active:scale-95 flex items-center justify-center gap-2">
+                            <span>Customize Yours Now — ₹99</span>
+                            <span>→</span>
+                        </a>
+                        <button onclick="switchAppMode('preview')"
+                            class="w-full sm:w-auto px-6 py-4 rounded-full bg-white hover:bg-peach-50 text-espresso-900 font-bold text-sm border border-peach-200 shadow-sm transition flex items-center justify-center gap-2">
+                            <span>👁️ Try <span class="recipient-name">NIRUJA</span>'s Live Demo</span>
+                        </button>
+                    </div>
+
+                    <!-- Trust Badges -->
+                    <div
+                        class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2 text-xs font-semibold text-espresso-700/80">
+                        <span class="flex items-center gap-1">⚡ Instant Link in 10 Seconds</span>
+                        <span class="flex items-center gap-1">📱 Works on Any Phone (No App)</span>
+                        <span class="flex items-center gap-1">🔒 Private Link • Valid 1 Year</span>
+                    </div>
+                </div>
+
+                <!-- Hero Interactive Mini Preview Card -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div onclick="switchAppMode('preview')"
+                        class="cursor-pointer group relative w-72 sm:w-80 rounded-[32px] bg-white p-4 shadow-2xl border-2 border-peach-200 hover:-translate-y-1 transition-all duration-300">
+                        <div
+                            class="absolute -top-3 -right-3 px-3 py-1 rounded-full gold-badge text-espresso-900 font-extrabold text-xs shadow-md">
+                            ONLY ₹99 ✨
+                        </div>
+                        <div class="rounded-2xl velvet-crimson p-6 text-center text-white space-y-3">
+                            <span
+                                class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-[10px] font-bold uppercase tracking-widest">
+                                Interactive 7-Stage Gift
+                            </span>
+                            <p class="font-serif italic text-pink-200 text-sm">make a wish...</p>
+                            <h3 class="font-extrabold text-3xl leading-tight">
+                                Happy Birthday,<br />
+                                <span class="text-amber-300 font-serif italic recipient-name">NIRUJA</span>
+                            </h3>
+                            <div class="py-2 flex justify-center gap-2 text-2xl">
+                                <span>🏹</span><span>🎂</span><span>🎈</span><span>🪙</span><span>💌</span>
+                            </div>
+                            <div class="pt-1">
+                                <span
+                                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-rose-700 font-extrabold text-xs shadow group-hover:scale-105 transition">
+                                    <span>Tap to Experience Demo</span>
+                                    <span>▶</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="mt-3 flex items-center justify-between px-1 text-xs text-espresso-700">
+                            <span class="font-bold">From: <span
+                                    class="sender-name text-terracotta-600">Vishal</span></span>
+                            <span class="text-[11px] font-semibold text-emerald-700">● Ready to Share</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- 5-STEP INTERACTIVE BUILDER WORKBENCH + LIVE CHECKOUT (₹99)          -->
+        <!-- =================================================================== -->
+        <section id="builder-workbench" class="max-w-6xl mx-auto px-4 sm:px-6 pt-10">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-terracotta-600">Step-by-Step
+                    Studio</span>
+                <h2 class="font-serif font-extrabold text-2xl sm:text-4xl text-espresso-900 mt-1">
+                    Personalize Every Detail in Minutes
+                </h2>
+                <p class="text-xs sm:text-sm text-espresso-700 mt-1.5">
+                    Edit the fields below—your changes update <span class="recipient-name font-bold">NIRUJA</span>'s
+                    live interactive experience in real time!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                <!-- LEFT COLUMN: 5-STEP WIZARD FORM (7 Cols) -->
+                <div class="lg:col-span-7 bg-white rounded-3xl shadow-xl border border-peach-200 overflow-hidden">
+                    <!-- Stepper Header -->
+                    <div class="bg-peach-100/90 px-4 sm:px-6 py-4 border-b border-peach-200">
+                        <div class="grid grid-cols-5 gap-1.5">
+                            <button onclick="setBuilderStep(1)" id="step-pill-1"
+                                class="step-pill py-2 px-1 rounded-xl text-[11px] sm:text-xs font-extrabold bg-terracotta-600 text-white shadow-sm transition">
+                                01 Star
+                            </button>
+                            <button onclick="setBuilderStep(2)" id="step-pill-2"
+                                class="step-pill py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-white/80 text-espresso-800 hover:bg-white transition">
+                                02 Cake
+                            </button>
+                            <button onclick="setBuilderStep(3)" id="step-pill-3"
+                                class="step-pill py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-white/80 text-espresso-800 hover:bg-white transition">
+                                03 Balloons
+                            </button>
+                            <button onclick="setBuilderStep(4)" id="step-pill-4"
+                                class="step-pill py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-white/80 text-espresso-800 hover:bg-white transition">
+                                04 Photos
+                            </button>
+                            <button onclick="setBuilderStep(5)" id="step-pill-5"
+                                class="step-pill py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-white/80 text-espresso-800 hover:bg-white transition">
+                                05 Letter
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step Forms Container -->
+                    <div class="p-5 sm:p-8">
+
+                        <!-- STEP 01: WHO'S THE BIRTHDAY STAR -->
+                        <div id="builder-panel-1" class="builder-panel space-y-5 animate-pop">
+                            <div>
+                                <div class="flex items-baseline gap-1">
+                                    <span class="text-3xl font-extrabold text-terracotta-600">01</span>
+                                    <span class="text-sm font-bold text-espresso-700/60">/ 05</span>
+                                </div>
+                                <h3 class="text-xl sm:text-2xl font-extrabold text-espresso-900 mt-1">Who’s the birthday
+                                    star?</h3>
+                                <p class="text-xs sm:text-sm text-espresso-700">You’re about to make someone’s day
+                                    unforgettable.</p>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div>
+                                    <label
+                                        class="inline-block px-3 py-1 rounded-t-xl bg-peach-100 text-xs font-extrabold text-terracotta-700">Their
+                                        name</label>
+                                    <input type="text" id="field-recipient" value="NIRUJA" oninput="handleFormChange()"
+                                        placeholder="e.g., NIRUJA"
+                                        class="w-full px-4 py-3.5 rounded-2xl rounded-tl-none bg-cream border border-peach-200 font-bold text-espresso-900 focus:outline-none focus:border-terracotta-600 focus:bg-white transition" />
+                                </div>
+
+                                <div>
+                                    <label
+                                        class="inline-block px-3 py-1 rounded-t-xl bg-peach-100 text-xs font-extrabold text-terracotta-700">Your
+                                        name</label>
+                                    <input type="text" id="field-sender" value="Vishal" oninput="handleFormChange()"
+                                        placeholder="e.g., Vishal"
+                                        class="w-full px-4 py-3.5 rounded-2xl rounded-tl-none bg-cream border border-peach-200 font-bold text-espresso-900 focus:outline-none focus:border-terracotta-600 focus:bg-white transition" />
+                                </div>
+
+                                <div>
+                                    <label
+                                        class="inline-block px-3 py-1 rounded-t-xl bg-peach-100 text-xs font-extrabold text-terracotta-700">Turning
+                                        age (optional)</label>
+                                    <input type="text" id="field-age" value="23" oninput="handleFormChange()"
+                                        placeholder="e.g., 23"
+                                        class="w-full px-4 py-3.5 rounded-2xl rounded-tl-none bg-cream border border-peach-200 font-bold text-espresso-900 focus:outline-none focus:border-terracotta-600 focus:bg-white transition" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STEP 02: PICK THEIR CAKE -->
+                        <div id="builder-panel-2" class="builder-panel hidden space-y-5 animate-pop">
+                            <div>
+                                <div class="flex items-baseline gap-1">
+                                    <span class="text-3xl font-extrabold text-terracotta-600">02</span>
+                                    <span class="text-sm font-bold text-espresso-700/60">/ 05</span>
+                                </div>
+                                <h3 class="text-xl sm:text-2xl font-extrabold text-espresso-900 mt-1">Pick their cake
+                                </h3>
+                                <p class="text-xs sm:text-sm text-espresso-700"><span
+                                        class="recipient-name font-bold">NIRUJA</span> will light it, blow out the
+                                    candle, and slice it.</p>
+                            </div>
+
+                            <div class="space-y-3">
+                                <button type="button" onclick="chooseCake('chocolate')" id="cake-opt-chocolate"
+                                    class="w-full text-left p-4 rounded-2xl bg-peach-50 border-2 border-terracotta-600 flex items-center gap-4 shadow-sm transition">
+                                    <div
+                                        class="w-16 h-16 rounded-2xl bg-[#3B1E10] flex items-center justify-center text-3xl shadow-inner shrink-0">
+                                        🍫</div>
+                                    <div class="flex-1">
+                                        <div class="flex items-center justify-between">
+                                            <h4 class="font-extrabold text-base text-espresso-900">Midnight Chocolate
+                                            </h4>
+                                            <span class="text-xs font-extrabold text-terracotta-600">Selected ✓</span>
+                                        </div>
+                                        <p class="text-xs text-espresso-700 mt-0.5">Rich, dark &amp; dreamy Belgian
+                                            cocoa ganache</p>
+                                    </div>
+                                </button>
+
+                                <button type="button" onclick="chooseCake('strawberry')" id="cake-opt-strawberry"
+                                    class="w-full text-left p-4 rounded-2xl bg-white border-2 border-peach-200 hover:border-peach-300 flex items-center gap-4 transition">
+                                    <div
+                                        class="w-16 h-16 rounded-2xl bg-rose-100 flex items-center justify-center text-3xl shrink-0">
+                                        🍓</div>
+                                    <div class="flex-1">
+                                        <h4 class="font-extrabold text-base text-espresso-900">Strawberry Blush</h4>
+                                        <p class="text-xs text-espresso-700 mt-0.5">Soft, sweet &amp; rosy whipped berry
+                                            cream</p>
+                                    </div>
+                                </button>
+
+                                <button type="button" onclick="chooseCake('vanilla')" id="cake-opt-vanilla"
+                                    class="w-full text-left p-4 rounded-2xl bg-white border-2 border-peach-200 hover:border-peach-300 flex items-center gap-4 transition">
+                                    <div
+                                        class="w-16 h-16 rounded-2xl bg-amber-100 flex items-center justify-center text-3xl shrink-0">
+                                        ✨</div>
+                                    <div class="flex-1">
+                                        <h4 class="font-extrabold text-base text-espresso-900">Vanilla Gold</h4>
+                                        <p class="text-xs text-espresso-700 mt-0.5">Classic, warm &amp; glowing
+                                            Madagascar vanilla</p>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- STEP 03: FILL THE 5 BALLOONS & SCRATCH REWARD -->
+                        <div id="builder-panel-3" class="builder-panel hidden space-y-5 animate-pop">
+                            <div>
+                                <div class="flex items-baseline gap-1">
+                                    <span class="text-3xl font-extrabold text-terracotta-600">03</span>
+                                    <span class="text-sm font-bold text-espresso-700/60">/ 05</span>
+                                </div>
+                                <h3 class="text-xl sm:text-2xl font-extrabold text-espresso-900 mt-1">Fill the 5
+                                    balloons &amp; secret scratch gift</h3>
+                                <p class="text-xs sm:text-sm text-espresso-700"><span
+                                        class="recipient-name font-bold">NIRUJA</span> will pop each balloon and scratch
+                                    the gold foil voucher.</p>
+                            </div>
+
+                            <div id="balloon-fields-list" class="space-y-2.5">
+                                <!-- Populated dynamically -->
+                            </div>
+
+                            <div>
+                                <p
+                                    class="text-[11px] font-extrabold uppercase tracking-wider text-espresso-700/70 mb-2">
+                                    Need a spark? Tap to add to Balloon 5</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button"
+                                        onclick="setBalloonSpark('Your laugh is my favourite sound in the world')"
+                                        class="px-3 py-1.5 rounded-xl border border-dashed border-peach-300 bg-peach-50 hover:bg-peach-100 text-xs font-semibold text-espresso-800 transition">
+                                        + Your laugh is my favourite sound
+                                    </button>
+                                    <button type="button"
+                                        onclick="setBalloonSpark('The world is brighter simply because you are in it')"
+                                        class="px-3 py-1.5 rounded-xl border border-dashed border-peach-300 bg-peach-50 hover:bg-peach-100 text-xs font-semibold text-espresso-800 transition">
+                                        + The world is brighter with you
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Scratch Card Reward Text -->
+                            <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-1.5">
+                                <label class="text-xs font-extrabold text-amber-900 flex items-center gap-1.5">
+                                    <span>🪙 Gold Foil Scratch-to-Reveal Surprise Voucher</span>
+                                </label>
+                                <input type="text" id="field-scratch-reward"
+                                    value="1 Unlimited Candlelight Dinner Date + Midnight Ice Cream Pass 🍨✨"
+                                    oninput="handleFormChange()"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-amber-300 text-xs sm:text-sm font-bold text-espresso-900 focus:outline-none focus:border-terracotta-600" />
+                            </div>
+                        </div>
+
+                        <!-- STEP 04: FAIRY-LIGHT PHOTOS (CLIENT-SIDE COMPRESSION FOR SUPABASE) -->
+                        <div id="builder-panel-4" class="builder-panel hidden space-y-5 animate-pop">
+                            <div>
+                                <div class="flex items-baseline gap-1">
+                                    <span class="text-3xl font-extrabold text-terracotta-600">04</span>
+                                    <span class="text-sm font-bold text-espresso-700/60">/ 05</span>
+                                </div>
+                                <h3 class="text-xl sm:text-2xl font-extrabold text-espresso-900 mt-1">Hang up some
+                                    memories</h3>
+                                <p class="text-xs sm:text-sm text-espresso-700">Up to 5 photos of <span
+                                        class="recipient-name font-bold">NIRUJA</span>, automatically compressed for
+                                    instant loading &amp; cloud storage.</p>
+                            </div>
+
+                            <!-- Photo Upload Dropzone -->
+                            <div>
+                                <label
+                                    class="block w-full p-5 rounded-2xl border-2 border-dashed border-peach-300 bg-peach-50/50 hover:bg-peach-100/60 text-center cursor-pointer transition">
+                                    <span class="text-2xl block mb-1">📸</span>
+                                    <span class="font-extrabold text-sm text-espresso-900 block">Tap to add photos of
+                                        <span class="recipient-name">NIRUJA</span></span>
+                                    <span class="text-xs text-espresso-700/75">JPG or PNG • Auto-optimized for Supabase
+                                        Storage</span>
+                                    <input type="file" accept="image/*" multiple onchange="onUploadMemories(event)"
+                                        class="hidden" />
+                                </label>
+
+                                <div id="storefront-photo-grid" class="grid grid-cols-3 gap-2.5 mt-3">
+                                    <!-- Photo thumbnails + editable captions -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STEP 05: WRITE YOUR BIRTHDAY LETTER -->
+                        <div id="builder-panel-5" class="builder-panel hidden space-y-5 animate-pop">
+                            <div>
+                                <div class="flex items-baseline gap-1">
+                                    <span class="text-3xl font-extrabold text-terracotta-600">05</span>
+                                    <span class="text-sm font-bold text-espresso-700/60">/ 05</span>
+                                </div>
+                                <h3 class="text-xl sm:text-2xl font-extrabold text-espresso-900 mt-1">Write your
+                                    birthday letter</h3>
+                                <p class="text-xs sm:text-sm text-espresso-700">Sealed inside a gold-trimmed envelope
+                                    that <span class="recipient-name font-bold">NIRUJA</span> will read twice.</p>
+                            </div>
+
+                            <div>
+                                <textarea id="field-letter" rows="5" maxlength="500" oninput="handleFormChange()"
+                                    class="w-full p-4 rounded-2xl bg-cream border border-peach-200 text-sm leading-relaxed text-espresso-900 focus:outline-none focus:border-terracotta-600 focus:bg-white"></textarea>
+                                <div
+                                    class="flex justify-between items-center mt-1 text-[11px] font-bold text-espresso-700/70">
+                                    <span>Sealed with love — <span class="sender-name">Vishal</span> ✍️</span>
+                                    <span id="letter-char-count">191 / 500</span>
+                                </div>
+                            </div>
+
+                            <!-- Writing Sparks -->
+                            <div>
+                                <p
+                                    class="text-[11px] font-extrabold uppercase tracking-wider text-espresso-700/70 mb-2">
+                                    Need a spark? Tap to use</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <button type="button" onclick="useLetterTemplate(0)"
+                                        class="text-left p-3 rounded-xl border border-dashed border-peach-300 bg-peach-50/70 hover:bg-peach-100 text-xs text-espresso-800 transition">
+                                        + "I keep thinking about how lucky I got with you. You have seen me at my worst
+                                        and stayed anyway..."
+                                    </button>
+                                    <button type="button" onclick="useLetterTemplate(1)"
+                                        class="text-left p-3 rounded-xl border border-dashed border-peach-300 bg-peach-50/70 hover:bg-peach-100 text-xs text-espresso-800 transition">
+                                        + "Every year I try to find the perfect words and every year I fall short, so
+                                        here is the honest version..."
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Builder Navigation Footer -->
+                        <div class="flex items-center gap-3 mt-7 pt-5 border-t border-peach-100">
+                            <button type="button" id="btn-step-back" onclick="navigateBuilder(-1)"
+                                class="hidden px-5 py-3.5 rounded-full bg-peach-100 hover:bg-peach-200 text-espresso-900 font-bold text-sm transition">
+                                ← Back
+                            </button>
+                            <button type="button" id="btn-step-next" onclick="navigateBuilder(1)"
+                                class="flex-1 py-4 px-6 rounded-full bg-terracotta-600 hover:bg-terracotta-700 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-terracotta-600/25 transition active:scale-95">
+                                Continue →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN: ₹99 CHECKOUT & INSTANT LINK CARD (5 Cols) -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="bg-white rounded-3xl shadow-xl border border-peach-200 p-6 space-y-5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <span id="checkout-mode-badge"
+                                    class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-extrabold">
+                                    ⚡ Demo &amp; Live Ready
+                                </span>
+                                <h3 class="font-serif font-extrabold text-xl text-espresso-900 mt-1.5">
+                                    Birthday Surprise for <span class="recipient-name text-terracotta-600">NIRUJA</span>
+                                </h3>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs line-through text-espresso-700/50 block">₹299</span>
+                                <span id="display-price" class="text-2xl font-extrabold text-espresso-900">₹99</span>
+                            </div>
+                        </div>
+
+                        <!-- Checklist -->
+                        <ul
+                            class="space-y-2.5 text-xs sm:text-sm text-espresso-800 font-medium bg-cream p-4 rounded-2xl border border-peach-200/70">
+                            <li class="flex items-center gap-2.5">
+                                <span
+                                    class="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[11px] font-bold">✓</span>
+                                <span>A private 7-stage page made only for <strong
+                                        class="recipient-name">NIRUJA</strong></span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span
+                                    class="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[11px] font-bold">✓</span>
+                                <span>Interactive Cupid Bow, Cake Slicing &amp; Scratch Voucher</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span
+                                    class="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[11px] font-bold">✓</span>
+                                <span>Cloud-hosted photos &amp; shareable permanent link</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span
+                                    class="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[11px] font-bold">✓</span>
+                                <span>Opens on any phone — no app download needed</span>
+                            </li>
+                        </ul>
+
+                        <!-- Promo Coupon Input -->
+                        <div class="flex gap-2">
+                            <input type="text" id="coupon-input" placeholder="Promo code (try FIRST50)"
+                                class="flex-1 px-3.5 py-2.5 rounded-xl bg-cream border border-peach-200 text-xs font-bold uppercase text-espresso-900 focus:outline-none focus:border-terracotta-600" />
+                            <button type="button" onclick="applyCouponCode()"
+                                class="px-4 py-2.5 rounded-xl bg-peach-100 hover:bg-peach-200 text-terracotta-700 text-xs font-extrabold transition">
+                                Apply
+                            </button>
+                        </div>
+                        <p id="coupon-feedback" class="hidden text-xs font-bold text-emerald-700 -mt-3"></p>
+
+                        <!-- WhatsApp Number -->
+                        <div>
+                            <label class="text-xs font-extrabold text-espresso-800 block mb-1">Your WhatsApp Number (for
+                                backup link)</label>
+                            <div class="flex items-center rounded-xl bg-cream border border-peach-200 overflow-hidden">
+                                <span
+                                    class="px-3 py-3 bg-peach-100/70 text-xs font-extrabold text-espresso-800 border-r border-peach-200">+91</span>
+                                <input type="tel" id="whatsapp-number" placeholder="98765 43210"
+                                    class="w-full px-3 py-3 bg-transparent text-sm font-bold text-espresso-900 focus:outline-none" />
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="space-y-2.5 pt-1">
+                            <button type="button" id="btn-main-checkout" onclick="initiatePurchaseFlow()"
+                                class="w-full py-4 px-6 rounded-full bg-terracotta-600 hover:bg-terracotta-700 text-white font-extrabold text-base shadow-lg shadow-terracotta-600/30 transition active:scale-95 flex items-center justify-center gap-2">
+                                <span>Pay <span id="cta-price">₹99</span> &amp; Unlock Link for <span
+                                        class="recipient-name">NIRUJA</span></span>
+                                <span>→</span>
+                            </button>
+
+                            <button type="button" onclick="switchAppMode('preview')"
+                                class="w-full py-3 px-5 rounded-full bg-peach-100 hover:bg-peach-200 text-espresso-900 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
+                                <span>👁️ Preview Full 7-Stage Experience First</span>
+                            </button>
+                        </div>
+
+                        <div
+                            class="flex items-center justify-center gap-4 text-[11px] font-semibold text-espresso-700/75 pt-1">
+                            <span>🔒 Razorpay UPI / Cards</span>
+                            <span>•</span>
+                            <span>⚡ Link in seconds</span>
+                        </div>
+                    </div>
+
+                    <!-- Customer Love Proof -->
+                    <div class="bg-peach-100/70 rounded-2xl p-4 border border-peach-200">
+                        <div class="flex items-center gap-1 text-amber-500 text-xs mb-1">★★★★★ <span
+                                class="text-espresso-800 font-bold ml-1">4.9/5 from 3,200+ couples</span></div>
+                        <p class="text-xs text-espresso-800 italic leading-relaxed">
+                            “She literally teared up when she popped the balloons and scratched the dinner voucher! Best
+                            ₹99 I’ve ever spent.”
+                        </p>
+                        <p class="text-[11px] font-extrabold text-terracotta-700 mt-1">— Rohan M., Pune</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- MANDATORY RAZORPAY KYC COMPLIANCE FOOTER                            -->
+        <!-- =================================================================== -->
+        <footer class="max-w-6xl mx-auto px-4 sm:px-6 mt-16 pt-8 border-t border-peach-200 text-center sm:text-left">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-espresso-700">
+                <div>
+                    <span class="font-serif font-extrabold text-espresso-900 text-sm">OurMoments Studio</span>
+                    <span class="mx-2 text-peach-300">|</span>
+                    <span>Digital Personalized Greeting Platform • Pune, Maharashtra, India</span>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-4 font-bold text-terracotta-700">
+                    <button onclick="openLegalModal('contact')" class="hover:underline">Contact Us</button>
+                    <button onclick="openLegalModal('privacy')" class="hover:underline">Privacy Policy</button>
+                    <button onclick="openLegalModal('terms')" class="hover:underline">Terms &amp; Conditions</button>
+                    <button onclick="openLegalModal('refund')" class="hover:underline">Refund &amp; Cancellation
+                        Policy</button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW B: 7-STAGE INTERACTIVE RECIPIENT CELEBRATION EXPERIENCE          -->
+    <!-- ===================================================================== -->
+    <div id="view-preview"
+        class="hidden w-full min-h-[calc(100vh-58px)] flex flex-col items-center justify-center sm:py-4 sm:px-4 bg-[#1E1016]">
+
+        <!-- Mobile App Container Shell -->
+        <div class="celebration-shell relative w-full h-[calc(100vh-58px)] overflow-hidden flex flex-col bg-cream">
+
+            <!-- Top Stage Bar inside Celebration -->
+            <div
+                class="absolute top-0 left-0 right-0 z-30 px-3 pt-3 pb-2 flex items-center justify-between pointer-events-none">
+                <button id="celeb-back-btn" onclick="prevCelebrationStage()"
+                    class="hidden pointer-events-auto px-3 py-1.5 rounded-full bg-black/30 hover:bg-black/45 text-white backdrop-blur-md text-xs font-bold border border-white/15 transition">
+                    ← Back
+                </button>
+
+                <!-- Stage Progress Pills -->
+                <div id="celeb-progress-bar"
+                    class="mx-auto flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/25 backdrop-blur-md border border-white/15 pointer-events-auto">
+                    <!-- 7 dots injected via JS -->
+                </div>
+
+                <button id="celeb-edit-btn" onclick="switchAppMode('storefront')"
+                    class="pointer-events-auto px-3 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-espresso-900 text-[11px] font-extrabold shadow transition">
+                    ✏️ Edit
+                </button>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- STAGE 1: CUPID'S BOW & GLOWING HEART                              -->
+            <!-- ================================================================= -->
+            <section id="c-stage-1"
+                class="c-stage absolute inset-0 flex flex-col items-center justify-between pt-16 pb-8 px-5 warm-cream-bg">
+                <div class="text-center mt-2 animate-pop">
+                    <p class="font-serif italic text-rose-700 text-lg sm:text-xl">a little something, for you</p>
+                    <p class="text-xs font-semibold text-espresso-700/75 mt-1">
+                        Crafted for <span class="recipient-name font-extrabold text-terracotta-600">NIRUJA</span> • From
+                        <span class="sender-name font-bold">Vishal</span>
+                    </p>
+                </div>
+
+                <!-- Target Heart (Centered Vertically Above the Bow) -->
+                <div class="relative flex flex-col items-center justify-center my-auto w-full">
+                    <div class="absolute w-44 h-44 rounded-full bg-rose-400/25 blur-2xl animate-pulse"></div>
+                    <div id="target-heart-el" onclick="fireCupidBow()"
+                        class="relative cursor-pointer animate-heart-glow transition-transform duration-300 active:scale-90 z-10">
+                        <svg class="w-32 h-32 sm:w-36 sm:h-36" viewBox="0 0 120 110" fill="none">
+                            <defs>
+                                <radialGradient id="cupidHeartGrad" cx="35%" cy="30%" r="70%">
+                                    <stop offset="0%" stop-color="#FFA6C1" />
+                                    <stop offset="50%" stop-color="#F43F5E" />
+                                    <stop offset="100%" stop-color="#9F1239" />
+                                </radialGradient>
+                            </defs>
+                            <path
+                                d="M60 100C60 100 10 68 10 34C10 17 23 5 39 5C49 5 56 10 60 17C64 10 71 5 81 5C97 5 110 17 110 34C110 68 60 100 60 100Z"
+                                fill="url(#cupidHeartGrad)" />
+                            <ellipse cx="36" cy="27" rx="10" ry="6" transform="rotate(-28 36 27)" fill="white"
+                                fill-opacity="0.55" />
+                        </svg>
+                    </div>
+
+                    <!-- Vertical Trajectory Dots (Centered Directly Below Heart While Pulling) -->
+                    <div id="bow-trajectory"
+                        class="hidden absolute top-full mt-3 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2.5 pointer-events-none">
+                        <span class="w-2 h-2 rounded-full bg-rose-500/80"></span>
+                        <span class="w-2 h-2 rounded-full bg-rose-500/55"></span>
+                        <span class="w-2 h-2 rounded-full bg-rose-500/30"></span>
+                    </div>
+
+                    <!-- Flying Arrow (Aligned Straight Upward on Center Axis) -->
+                    <div id="launched-arrow"
+                        class="hidden absolute left-1/2 top-1/2 -ml-6 -mt-12 pointer-events-none z-20">
+                        <svg class="w-12 h-24" viewBox="0 0 48 96" fill="none">
+                            <!-- Arrow Shaft -->
+                            <line x1="24" y1="86" x2="24" y2="14" stroke="#78350F" stroke-width="4"
+                                stroke-linecap="round" />
+                            <!-- Golden Heart/Arrowhead Pointing Straight Up -->
+                            <path d="M24 4 L15 20 L24 16 L33 20 Z" fill="#FBBF24" />
+                            <!-- Left & Right Fletching Feathers -->
+                            <path d="M24 72 L13 84 L13 92 L24 82 Z" fill="#F43F5E" />
+                            <path d="M24 72 L35 84 L35 92 L24 82 Z" fill="#FB7185" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Symmetrical Horizontal Bow & Vertical Knocked Arrow -->
+                <div class="flex flex-col items-center w-full">
+                    <div id="bow-touch-zone"
+                        class="relative w-44 h-36 flex items-center justify-center cursor-grab active:cursor-grabbing touch-none select-none">
+                        <svg class="w-40 h-36 overflow-visible" viewBox="0 0 160 144" fill="none">
+                            <!-- Symmetrical Curved Bow Limbs Facing Upward (Center at X=80) -->
+                            <path d="M18 76 C 36 28, 124 28, 142 76" stroke="#78350F" stroke-width="6.5"
+                                stroke-linecap="round" fill="none" />
+                            <!-- Decorative Bow Limb Tips -->
+                            <circle cx="18" cy="76" r="3.5" fill="#F59E0B" />
+                            <circle cx="142" cy="76" r="3.5" fill="#F59E0B" />
+                            <!-- Centered Leather Bow Grip (X=72 to X=88, Center X=80) -->
+                            <rect x="72" y="34" width="16" height="12" rx="4" fill="#451A03" />
+                            <line x1="76" y1="34" x2="76" y2="46" stroke="#D97706" stroke-width="1.5" />
+                            <line x1="84" y1="34" x2="84" y2="46" stroke="#D97706" stroke-width="1.5" />
+
+                            <!-- Bowstring Anchored Symmetrically from Left Tip (18,76) to Right Tip (142,76), Resting at Center (80,76) -->
+                            <path id="svg-bowstring" d="M18 76 Q 80 76 142 76" stroke="#9F1239" stroke-width="2.2"
+                                fill="none" />
+
+                            <!-- Knocked Arrow Centered Perfectly on X=80, Nocked at Y=76, Pointing Straight Up to Y=10 -->
+                            <g id="svg-knocked-arrow" transform="translate(0,0)">
+                                <!-- Arrow Shaft -->
+                                <line x1="80" y1="84" x2="80" y2="16" stroke="#92400E" stroke-width="3.8"
+                                    stroke-linecap="round" />
+                                <!-- Heart-Shaped Golden Arrowhead Pointing Straight Up -->
+                                <path d="M80 6 L72 20 L80 16 L88 20 Z" fill="#F59E0B" />
+                                <!-- Symmetrical Fletching Feathers at Nock -->
+                                <path d="M80 68 L71 78 L71 86 L80 78 Z" fill="#F43F5E" />
+                                <path d="M80 68 L89 78 L89 86 L80 78 Z" fill="#FB7185" />
+                                <!-- Nock Notch on String -->
+                                <circle cx="80" cy="76" r="2.8" fill="#451A03" />
+                            </g>
+                        </svg>
+                    </div>
+                    <p
+                        class="text-[11px] font-extrabold tracking-[0.22em] text-rose-700/80 uppercase animate-pulse mt-1">
+                        PULL DOWN &amp; RELEASE OR TAP BOW
+                    </p>
+                </div>
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- STAGE 2: VELVET CRIMSON CELEBRATION SPLASH                        -->
+            <!-- ================================================================= -->
+            <section id="c-stage-2" onclick="spawnTapFirework(event)"
+                class="c-stage hidden absolute inset-0 flex flex-col items-center justify-center px-6 velvet-crimson text-white text-center cursor-pointer">
+                <div class="max-w-sm w-full flex flex-col items-center animate-pop pointer-events-none">
+                    <span
+                        class="px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-bold tracking-widest uppercase mb-4 border border-white/20">
+                        Chapter <span class="turning-age">23</span> Begins ✨
+                    </span>
+
+                    <p class="font-serif italic text-pink-200 text-lg mb-1">make a wish...</p>
+
+                    <h1 class="font-sans font-extrabold text-5xl tracking-tight leading-[1.05] drop-shadow-lg">
+                        Happy<br />Birthday
+                    </h1>
+
+                    <p class="font-serif italic font-bold text-3xl text-amber-300 mt-2 drop-shadow recipient-name">
+                        NIRUJA
+                    </p>
+
+                    <svg class="w-44 h-7 my-2" viewBox="0 0 200 30" fill="none">
+                        <path d="M12 20 C 60 8, 140 8, 188 18 C 148 24, 90 22, 65 17" stroke="#FCD34D" stroke-width="3"
+                            stroke-linecap="round" />
+                    </svg>
+
+                    <p class="font-serif italic text-pink-100/90 text-base mb-8">
+                        to someone worth celebrating
+                    </p>
+                </div>
+
+                <button onclick="event.stopPropagation(); goToCelebrationStage(3)"
+                    class="pointer-events-auto px-8 py-4 rounded-full bg-white text-rose-700 font-extrabold text-base shadow-xl hover:bg-amber-50 transition active:scale-95 flex items-center gap-2">
+                    <span>Light Your Birthday Cake</span>
+                    <span>🎂</span>
+                </button>
+
+                <p class="text-[11px] text-pink-200/70 mt-4 pointer-events-none">
+                    ✨ Tip: Tap anywhere on the screen for fireworks!
+                </p>
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- STAGE 3: INTERACTIVE 3D-STYLE CAKE (LIGHT -> BLOW -> SLICE)       -->
+            <!-- ================================================================= -->
+            <section id="c-stage-3"
+                class="c-stage hidden absolute inset-0 flex flex-col items-center justify-between pt-16 pb-7 px-5 twilight-romance text-white text-center">
+                <div class="mt-1 animate-pop">
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-amber-300/85 font-extrabold">First things
+                        first 🎂</p>
+                    <h2 id="c-cake-heading" class="font-serif text-2xl font-bold text-amber-50 mt-0.5">
+                        Light the candle, <span class="recipient-name text-amber-300">NIRUJA</span>
+                    </h2>
+                    <p id="c-cake-sub" class="text-xs text-rose-200/80 mt-1">
+                        Tap the candle wick to light up your <span class="turning-age">23</span>rd wish!
+                    </p>
+                </div>
+
+                <!-- Interactive Cake Visual -->
+                <div class="relative flex flex-col items-center justify-center my-auto w-full">
+                    <div id="c-candle-aura"
+                        class="hidden absolute -top-6 w-44 h-44 rounded-full bg-amber-400/30 blur-3xl"></div>
+
+                    <div id="c-cake-stage-box" onclick="progressCakeInteraction()"
+                        class="relative cursor-pointer transition-transform duration-300 active:scale-95 touch-none">
+                        <svg class="w-60 h-60 overflow-visible" viewBox="0 0 260 250" fill="none">
+                            <!-- Stand & Plate -->
+                            <rect x="112" y="218" width="36" height="18" rx="4" fill="#D6C7BE" />
+                            <ellipse cx="130" cy="236" rx="64" ry="8" fill="#E7D8CF" />
+                            <ellipse cx="130" cy="214" rx="108" ry="15" fill="#F5EBE6" />
+                            <ellipse cx="130" cy="211" rx="95" ry="10" fill="#E2D1C8" />
+
+                            <!-- Bottom Tier -->
+                            <rect id="svg-cake-bot" x="48" y="156" width="164" height="54" rx="14" fill="#4A2511" />
+                            <!-- Center Cream -->
+                            <rect id="svg-cake-mid" x="48" y="149" width="164" height="10" rx="5" fill="#FDE68A" />
+                            <!-- Top Tier -->
+                            <rect id="svg-cake-top" x="54" y="104" width="152" height="49" rx="14" fill="#5C2E16" />
+
+                            <!-- Drip Frosting -->
+                            <path id="svg-cake-drip"
+                                d="M54 114 C54 102, 206 102, 206 114 L206 128 C206 135, 194 135, 194 126 C194 120, 184 120, 184 132 C184 142, 170 142, 170 128 C170 120, 158 120, 158 136 C158 146, 144 146, 144 128 C144 120, 132 120, 132 134 C132 143, 118 143, 118 127 C118 119, 106 119, 106 135 C106 144, 92 144, 92 127 C92 120, 80 120, 80 131 C80 139, 68 139, 68 126 C68 120, 54 120, 54 128 Z"
+                                fill="#FFFBEB" />
+
+                            <!-- Berries / Gold Pearls -->
+                            <circle cx="84" cy="111" r="3.5" fill="#F43F5E" />
+                            <circle cx="112" cy="108" r="3.5" fill="#FBBF24" />
+                            <circle cx="150" cy="109" r="3.5" fill="#34D399" />
+                            <circle cx="178" cy="112" r="3.5" fill="#F43F5E" />
+
+                            <!-- Slice Wedge Highlight (Shown when sliced) -->
+                            <g id="svg-cake-slice" class="hidden">
+                                <polygon points="130,104 108,154 152,154" fill="rgba(255,251,235,0.28)" />
+                                <path d="M130 104 L108 154 L108 210" stroke="#FFFBEB" stroke-width="3"
+                                    stroke-dasharray="5 4" />
+                                <path d="M130 104 L152 154 L152 210" stroke="#FFFBEB" stroke-width="3"
+                                    stroke-dasharray="5 4" />
+                            </g>
+
+                            <!-- Striped Candle -->
+                            <g id="svg-candle-group">
+                                <rect x="123" y="54" width="14" height="50" rx="4" fill="#FFF1F2" />
+                                <path d="M123 66 L137 60 M123 78 L137 72 M123 90 L137 84" stroke="#F43F5E"
+                                    stroke-width="3" />
+                                <line x1="130" y1="54" x2="130" y2="46" stroke="#292524" stroke-width="2.5"
+                                    stroke-linecap="round" />
+
+                                <!-- Flame (Hidden until lit) -->
+                                <g id="svg-flame" class="hidden animate-flame">
+                                    <path d="M130 16 C139 29, 141 42, 130 47 C119 42, 121 29, 130 16 Z"
+                                        fill="#F59E0B" />
+                                    <path d="M130 25 C135 33, 136 41, 130 45 C124 41, 125 33, 130 25 Z"
+                                        fill="#FEF08A" />
+                                </g>
+
+                                <!-- Smoke (Shown after blowing) -->
+                                <g id="svg-smoke" class="hidden animate-smoke">
+                                    <path d="M130 44 Q122 32 132 22 T128 4" stroke="#E7E5E4" stroke-width="2.5"
+                                        stroke-linecap="round" fill="none" />
+                                </g>
+                            </g>
+                        </svg>
+
+                        <!-- Animated Knife Overlay during Slicing -->
+                        <div id="cake-knife-el"
+                            class="hidden absolute top-12 right-4 text-4xl pointer-events-none transition-all duration-500">
+                            🔪
+                        </div>
+                    </div>
+
+                    <!-- Mic Blow Option (when lit) -->
+                    <button id="btn-mic-blow" onclick="enableMicBlow()"
+                        class="hidden mt-1 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-amber-200 text-[11px] font-bold border border-white/15 transition">
+                        🎙️ Or Blow Into Your Phone Mic
+                    </button>
+                </div>
+
+                <!-- Cake Action CTA -->
+                <div class="w-full max-w-xs">
+                    <button id="c-cake-btn" onclick="progressCakeInteraction()"
+                        class="w-full py-4 px-6 rounded-full bg-gradient-to-r from-amber-400 to-rose-500 text-white font-extrabold text-base shadow-lg hover:brightness-110 transition active:scale-95">
+                        🔥 Light the Candle
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- STAGE 4: POP THE 5 BALLOONS                                       -->
+            <!-- ================================================================= -->
+            <section id="c-stage-4"
+                class="c-stage hidden absolute inset-0 flex flex-col items-center justify-between pt-16 pb-6 px-4 twilight-romance text-white">
+                <div class="text-center mt-1 animate-pop">
+                    <h2 class="font-serif text-2xl font-bold text-amber-50">Pop the balloons 🎈</h2>
+                    <p class="text-xs text-rose-200/80 mt-1">
+                        <span id="c-balloons-left" class="font-extrabold text-amber-300">5</span> balloons. Each holds a
+                        reason <span class="recipient-name font-bold">NIRUJA</span> is loved.
+                    </p>
+                </div>
+
+                <!-- Floating Balloons Cluster -->
+                <div id="c-balloons-sky" class="relative w-full h-44 flex items-center justify-center">
+                    <!-- Rendered by JS -->
+                </div>
+
+                <!-- Revealed Reason Cards Stack -->
+                <div id="c-reasons-stack" class="w-full flex-1 overflow-y-auto px-1 space-y-2 my-1">
+                    <!-- Popped notes appear here -->
+                </div>
+
+                <div class="w-full max-w-xs pt-2">
+                    <button id="c-balloons-continue" onclick="goToCelebrationStage(5)"
+                        class="hidden w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-espresso-900 font-extrabold text-base shadow-lg transition active:scale-95 items-center justify-center gap-2">
+                        <span>Unlock Your Secret Gift</span>
+                        <span>🪙</span>
+                    </button>
+                    <p id="c-balloons-tip" class="text-center text-xs text-white/50 font-medium">
+                        Tap each floating balloon to pop it!
+                    </p>
+                </div>
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- STAGE 5: GOLD FOIL SCRATCH-TO-REVEAL SURPRISE VOUCHER             -->
+            <!-- ================================================================= -->
+            <section id="c-stage-5"
+                class="c-stage hidden absolute inset-0 flex flex-col items-center justify-between pt-16 pb-7 px-5 warm-cream-bg text-espresso-900 text-center">
+                <div class="mt-2 animate-pop">
+                    <span
+                        class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-[11px] font-extrabold uppercase tracking-wider">
+                        Special Birthday Perks 🪙
+                    </span>
+                    <h2 class="font-serif text-2xl font-bold text-espresso-900 mt-2">
+                        Scratch to Reveal Your Gift
+                    </h2>
+                    <p class="text-xs text-espresso-700 mt-1">
+                        Rub the gold foil with your finger or cursor, <span
+                            class="recipient-name font-bold">NIRUJA</span>!
+                    </p>
+                </div>
+
+                <!-- Scratch Card Container -->
+                <div
+                    class="relative w-full max-w-xs h-56 rounded-3xl shadow-2xl border-4 border-amber-300 overflow-hidden bg-white my-auto select-none">
+                    <!-- Underlying Prize Layer -->
+                    <div
+                        class="absolute inset-0 p-5 flex flex-col items-center justify-center bg-gradient-to-br from-rose-50 via-amber-50 to-peach-100 text-center">
+                        <span class="text-3xl mb-1.5">🎟️💖</span>
+                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-terracotta-600">Official
+                            Birthday Voucher</span>
+                        <p id="c-scratch-prize-text"
+                            class="font-serif font-bold text-base sm:text-lg text-espresso-900 mt-1 leading-snug">
+                            1 Unlimited Candlelight Dinner Date + Midnight Ice Cream Pass 🍨✨
+                        </p>
+                        <span class="mt-2 text-[11px] font-bold text-espresso-700/75">
+                            Redeemable anytime with <span class="sender-name">Vishal</span>
+                        </span>
+                    </div>
+
+                    <!-- Interactive Gold Foil Canvas Overlay -->
+                    <canvas id="scratch-foil-canvas"
+                        class="absolute inset-0 w-full h-full cursor-crosshair touch-none"></canvas>
+                </div>
+
+                <div class="w-full max-w-xs space-y-2">
+                    <button id="c-scratch-next-btn" onclick="goToCelebrationStage(6)"
+                        class="w-full py-3.5 px-6 rounded-full bg-terracotta-600 hover:bg-terracotta-700 text-white font-extrabold text-base shadow-lg transition active:scale-95">
+                        See Our Memories ✨ →
+                    </button>
+                    <button onclick="resetScratchFoil()"
+                        class="text-xs font-bold text-espresso-700/70 hover:text-terracotta-600 underline">
+                        ↻ Reset Scratch Foil
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- STAGE 6: FAIRY LIGHTS MEMORY GALLERY                              -->
+            <!-- ================================================================= -->
+            <section id="c-stage-6"
+                class="c-stage hidden absolute inset-0 flex flex-col items-center justify-between pt-16 pb-7 px-4 warm-cream-bg text-espresso-900">
+                <div class="text-center mt-1 animate-pop">
+                    <span class="text-[11px] font-extrabold uppercase tracking-widest text-terracotta-600">Sweet Moments
+                        ✨</span>
+                    <h2 class="font-serif text-2xl font-bold text-espresso-900 mt-0.5">
+                        Strung on Fairy Lights
+                    </h2>
+                    <p class="text-xs text-espresso-700 mt-0.5">Tap any Polaroid to view up close</p>
+                </div>
+
+                <!-- Fairy Lights String + Polaroids -->
+                <div class="w-full my-auto">
+                    <svg class="w-full h-9 -mb-3 pointer-events-none" viewBox="0 0 400 36" fill="none"
+                        preserveAspectRatio="none">
+                        <path d="M0 10 Q 100 34, 200 14 T 400 12" stroke="#78350F" stroke-width="2" fill="none" />
+                        <circle cx="55" cy="20" r="4.5" fill="#FBBF24" class="animate-pulse" />
+                        <circle cx="135" cy="23" r="4.5" fill="#FB7185" class="animate-pulse" />
+                        <circle cx="215" cy="14" r="4.5" fill="#FBBF24" class="animate-pulse" />
+                        <circle cx="295" cy="21" r="4.5" fill="#F43F5E" class="animate-pulse" />
+                        <circle cx="365" cy="14" r="4.5" fill="#FBBF24" class="animate-pulse" />
+                    </svg>
+
+                    <div id="c-polaroid-strip" class="flex gap-3.5 overflow-x-auto px-3 py-4 snap-x snap-mandatory">
+                        <!-- Polaroids rendered by JS -->
+                    </div>
+                </div>
+
+                <div class="w-full max-w-xs">
+                    <button onclick="goToCelebrationStage(7)"
+                        class="w-full py-3.5 px-6 rounded-full bg-terracotta-600 hover:bg-terracotta-700 text-white font-extrabold text-base shadow-lg transition active:scale-95 flex items-center justify-center gap-2">
+                        <span>One Last Thing...</span>
+                        <span>💌</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- STAGE 7: WAX-SEALED ENVELOPE & HANDWRITTEN LETTER                 -->
+            <!-- ================================================================= -->
+            <section id="c-stage-7"
+                class="c-stage hidden absolute inset-0 flex flex-col items-center justify-between pt-16 pb-6 px-4 twilight-romance text-white">
+                <div class="text-center mt-1 animate-pop">
+                    <p class="font-serif italic text-amber-200 text-lg">
+                        One last thing, <span class="recipient-name font-bold text-amber-300">NIRUJA</span>...
+                    </p>
+                    <p class="text-xs text-rose-200/75">
+                        <span class="sender-name font-semibold">Vishal</span> wrote you a letter.
+                    </p>
+                </div>
+
+                <!-- Envelope -> Opened Letter -->
+                <div class="relative w-full flex-1 flex items-center justify-center my-2">
+                    <!-- Closed Wax-Sealed Envelope -->
+                    <div id="c-envelope-box" onclick="unsealBirthdayEnvelope()"
+                        class="relative w-72 h-48 cursor-pointer transition-transform duration-300 hover:scale-105">
+                        <div
+                            class="absolute inset-0 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-700 shadow-2xl border border-amber-300/30">
+                        </div>
+                        <div
+                            class="absolute inset-x-4 top-3 bottom-3 rounded-xl bg-[#FFFDF9] flex flex-col items-center justify-center">
+                            <span class="text-2xl">🎂</span>
+                            <p class="font-hand text-terracotta-700 text-xl font-bold mt-1">For <span
+                                    class="recipient-name">NIRUJA</span></p>
+                        </div>
+                        <svg class="absolute inset-0 w-full h-full rounded-2xl pointer-events-none"
+                            viewBox="0 0 320 208" preserveAspectRatio="none">
+                            <polygon points="0,0 160,115 0,208" fill="#D97706" />
+                            <polygon points="320,0 160,115 320,208" fill="#B45309" />
+                            <polygon points="0,208 160,102 320,208" fill="#F59E0B" />
+                        </svg>
+                        <div class="env-flap absolute inset-x-0 top-0 h-32 pointer-events-none z-10">
+                            <svg class="w-full h-full" viewBox="0 0 320 128" preserveAspectRatio="none">
+                                <polygon points="0,0 320,0 160,122" fill="#FBBF24" />
+                            </svg>
+                        </div>
+                        <div
+                            class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-14 h-14 rounded-full bg-gradient-to-br from-rose-500 to-rose-900 border-2 border-amber-200/80 shadow-lg flex items-center justify-center">
+                            <span id="c-seal-letter" class="font-serif font-bold text-xl text-amber-100">N</span>
+                        </div>
+                        <p
+                            class="absolute -bottom-8 left-0 right-0 text-center text-[11px] font-extrabold tracking-widest uppercase text-amber-300 animate-pulse">
+                            Tap Wax Seal to Open
+                        </p>
+                    </div>
+
+                    <!-- Unfolded Stationery Paper -->
+                    <div id="c-stationery-card"
+                        class="hidden w-full max-h-[58vh] overflow-y-auto rounded-2xl stationery-paper text-espresso-900 p-5 sm:p-6 shadow-2xl border-2 border-amber-200 animate-pop">
+                        <div class="flex items-center justify-between border-b-2 border-terracotta-600/20 pb-1.5 mb-3">
+                            <h3 class="font-hand text-2xl font-bold text-terracotta-700">
+                                Dear <span class="recipient-name">NIRUJA</span>,
+                            </h3>
+                            <span class="text-lg">🥰</span>
+                        </div>
+                        <p id="c-typed-message"
+                            class="font-hand text-xl text-espresso-900 whitespace-pre-line min-h-[140px]"></p>
+                        <div id="c-letter-signoff" class="mt-4 text-right opacity-0 transition-opacity duration-700">
+                            <p class="font-hand text-xl font-bold text-terracotta-700">
+                                With all my love,<br />— <span class="sender-name">Vishal</span> 🤍
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Final Celebration Footer -->
+                <div id="c-finale-footer" class="hidden w-full flex-col items-center gap-2 pt-1 animate-pop">
+                    <button onclick="launchFinaleConfetti()"
+                        class="w-full py-3.5 px-5 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 text-white font-extrabold text-sm sm:text-base shadow-lg hover:brightness-110 transition active:scale-95">
+                        🎉 Celebrate <span class="recipient-name">NIRUJA</span>'s <span class="turning-age">23</span>rd!
+                    </button>
+                    <div class="flex items-center gap-3 text-xs">
+                        <button onclick="goToCelebrationStage(1)"
+                            class="text-amber-200/85 hover:text-white underline font-semibold">
+                            ↻ Replay
+                        </button>
+                        <span class="text-white/30">•</span>
+                        <button onclick="switchAppMode('storefront')"
+                            class="text-amber-300 hover:text-amber-200 underline font-extrabold">
+                            ✨ Create Your Own for ₹99
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: PLATFORM CONFIG MODAL (SUPABASE + RAZORPAY KEYS)             -->
+    <!-- ===================================================================== -->
+    <div id="config-modal" onclick="closeConfigModal()"
+        class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()"
+            class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-peach-200 animate-pop">
+            <div class="bg-espresso-900 text-white px-6 py-4 flex items-center justify-between">
+                <div>
+                    <h4 class="font-bold text-base">⚙️ Platform Backend Configuration</h4>
+                    <p class="text-[11px] text-amber-300">Connect Supabase &amp; Razorpay for Live ₹99 Payments</p>
+                </div>
+                <button onclick="closeConfigModal()" class="text-white/70 hover:text-white text-lg">✕</button>
+            </div>
+
+            <div class="p-6 space-y-4 text-left">
+                <p class="text-xs text-espresso-700 leading-relaxed">
+                    Leave blank to run in <strong>Instant Demo Mode</strong>, or paste your Supabase &amp; Razorpay keys
+                    below to enable real cloud photo uploads, short URLs (<code>?c=slug</code>), and live ₹99 UPI
+                    checkout.
+                </p>
+
+                <div>
+                    <label class="text-xs font-extrabold text-espresso-900 block mb-1">Supabase Project URL</label>
+                    <input type="url" id="cfg-supabase-url" placeholder="https://xyzcompany.supabase.co"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-peach-200 text-xs font-mono text-espresso-900 focus:outline-none focus:border-terracotta-600" />
+                </div>
+
+                <div>
+                    <label class="text-xs font-extrabold text-espresso-900 block mb-1">Supabase Anon Public Key</label>
+                    <input type="text" id="cfg-supabase-key" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..."
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-peach-200 text-xs font-mono text-espresso-900 focus:outline-none focus:border-terracotta-600" />
+                </div>
+
+                <div>
+                    <label class="text-xs font-extrabold text-espresso-900 block mb-1">Razorpay Key ID (Optional
+                        fallback)</label>
+                    <input type="text" id="cfg-razorpay-key" placeholder="rzp_live_xxxxxxxxxxxx"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-peach-200 text-xs font-mono text-espresso-900 focus:outline-none focus:border-terracotta-600" />
+                </div>
+
+                <div class="flex gap-2.5 pt-2">
+                    <button onclick="savePlatformConfig()"
+                        class="flex-1 py-3 px-4 rounded-full bg-terracotta-600 hover:bg-terracotta-700 text-white font-extrabold text-xs shadow transition">
+                        💾 Save &amp; Activate
+                    </button>
+                    <button onclick="clearPlatformConfig()"
+                        class="py-3 px-4 rounded-full bg-peach-100 hover:bg-peach-200 text-espresso-800 font-bold text-xs transition">
+                        Reset to Demo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: CHECKOUT & SHAREABLE LINK MODAL                              -->
+    <!-- ===================================================================== -->
+    <div id="checkout-modal" onclick="closeCheckoutModal()"
+        class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()"
+            class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-peach-200 animate-pop">
+            <div class="bg-espresso-900 text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span
+                        class="w-9 h-9 rounded-xl bg-terracotta-600 flex items-center justify-center text-lg">🎁</span>
+                    <div>
+                        <h4 class="font-bold text-sm">OurMoments Studio</h4>
+                        <p class="text-[11px] text-amber-300">Custom Link for <span class="recipient-name">NIRUJA</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <span class="text-xs text-white/70 block">Payable</span>
+                    <span id="modal-payable-amount" class="font-extrabold text-lg text-amber-300">₹99</span>
+                </div>
+            </div>
+
+            <!-- STEP A: SIMULATED DEMO UPI CHECKOUT (When Supabase Keys are Blank) -->
+            <div id="checkout-step-pay" class="p-6 space-y-4">
+                <div class="flex items-center justify-between">
+                    <p class="text-xs font-extrabold uppercase tracking-wider text-espresso-700">Pay Instantly via UPI
+                    </p>
+                    <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-extrabold">Sandbox
+                        Preview</span>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-cream border border-peach-200 flex items-center gap-4">
+                    <div
+                        class="w-20 h-20 rounded-xl bg-white p-2 border border-peach-200 shrink-0 flex items-center justify-center">
+                        <svg class="w-full h-full" viewBox="0 0 64 64" fill="#2C1A12">
+                            <rect x="4" y="4" width="18" height="18" rx="2" fill="none" stroke="#2C1A12"
+                                stroke-width="4" />
+                            <rect x="9" y="9" width="8" height="8" />
+                            <rect x="42" y="4" width="18" height="18" rx="2" fill="none" stroke="#2C1A12"
+                                stroke-width="4" />
+                            <rect x="47" y="9" width="8" height="8" />
+                            <rect x="4" y="42" width="18" height="18" rx="2" fill="none" stroke="#2C1A12"
+                                stroke-width="4" />
+                            <rect x="9" y="47" width="8" height="8" />
+                            <rect x="28" y="8" width="6" height="6" />
+                            <rect x="28" y="20" width="6" height="12" />
+                            <rect x="10" y="28" width="12" height="6" />
+                            <rect x="38" y="28" width="10" height="6" />
+                            <rect x="28" y="40" width="8" height="8" />
+                            <rect x="44" y="44" width="14" height="6" />
+                            <rect x="40" y="54" width="18" height="6" />
+                        </svg>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="text-xs font-extrabold text-espresso-900 block">Scan with GPay / PhonePe /
+                            Paytm</span>
+                        <p class="text-[11px] text-espresso-700 leading-snug">
+                            Running in Instant Demo Mode. Click below to simulate payment &amp; generate your shareable
+                            link (or configure live keys in ⚙️ Platform Config).
+                        </p>
+                    </div>
+                </div>
+
+                <button id="btn-confirm-upi" onclick="completeSimulatedPayment()"
+                    class="w-full py-4 px-6 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm sm:text-base shadow-lg transition active:scale-95">
+                    ✅ Complete Payment (<span id="btn-pay-amt">₹99</span>) &amp; Generate Link
+                </button>
+
+                <button onclick="closeCheckoutModal()"
+                    class="w-full text-center text-xs font-bold text-espresso-700/70 hover:text-espresso-900">
+                    Cancel
+                </button>
+            </div>
+
+            <!-- STEP B: PAYMENT SUCCESS & SHAREABLE LINK -->
+            <div id="checkout-step-success" class="hidden p-6 space-y-4 text-center">
+                <div
+                    class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-3xl mx-auto">
+                    🎉
+                </div>
+                <div>
+                    <h4 class="font-serif font-extrabold text-xl text-espresso-900">Your Link is Live!</h4>
+                    <p class="text-xs text-espresso-700 mt-1">
+                        Everything for <strong class="recipient-name">NIRUJA</strong> is ready to share.
+                    </p>
+                </div>
+
+                <div class="p-3 rounded-xl bg-cream border border-peach-200 text-left">
+                    <label class="text-[10px] font-extrabold uppercase text-terracotta-600 block mb-1">Private Surprise
+                        URL</label>
+                    <input type="text" id="generated-share-url" readonly
+                        class="w-full bg-transparent text-xs font-mono text-espresso-900 focus:outline-none" />
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button onclick="copyGeneratedLink()" id="btn-copy-modal-link"
+                        class="py-3 px-4 rounded-xl bg-espresso-900 text-white font-extrabold text-xs shadow hover:bg-espresso-800 transition">
+                        📋 Copy Link
+                    </button>
+                    <button onclick="shareViaWhatsApp()"
+                        class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow transition">
+                        💬 Send on WhatsApp
+                    </button>
+                </div>
+
+                <button onclick="closeCheckoutModal(); switchAppMode('preview');"
+                    class="w-full py-3 rounded-full bg-peach-100 text-terracotta-700 font-extrabold text-xs hover:bg-peach-200 transition">
+                    👁️ Open <span class="recipient-name">NIRUJA</span>'s Card Now →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: POLAROID LIGHTBOX ZOOM                                       -->
+    <!-- ===================================================================== -->
+    <div id="lightbox-modal" onclick="closeLightbox()"
+        class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()"
+            class="bg-white p-4 pb-6 rounded-2xl max-w-xs sm:max-w-sm w-full shadow-2xl animate-pop text-center">
+            <div id="lb-visual"
+                class="w-full aspect-square rounded-xl overflow-hidden bg-peach-100 flex items-center justify-center">
+            </div>
+            <p id="lb-caption" class="font-hand text-2xl font-bold text-espresso-900 mt-3"></p>
+            <button onclick="closeLightbox()"
+                class="mt-3 px-5 py-1.5 rounded-full bg-peach-100 text-terracotta-700 text-xs font-extrabold">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 4: RAZORPAY KYC COMPLIANCE LEGAL POLICIES                       -->
+    <!-- ===================================================================== -->
+    <div id="legal-modal" onclick="closeLegalModal()"
+        class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()"
+            class="bg-white rounded-3xl max-w-lg w-full max-h-[80vh] flex flex-col overflow-hidden shadow-2xl border border-peach-200 animate-pop">
+            <div class="bg-espresso-900 text-white px-6 py-4 flex items-center justify-between">
+                <h4 id="legal-modal-title" class="font-serif font-bold text-lg">Policy Details</h4>
+                <button onclick="closeLegalModal()" class="text-white/70 hover:text-white text-lg">✕</button>
+            </div>
+            <div id="legal-modal-body"
+                class="p-6 overflow-y-auto text-xs sm:text-sm text-espresso-800 space-y-3 leading-relaxed"></div>
+            <div class="px-6 py-3 bg-cream border-t border-peach-200 text-right">
+                <button onclick="closeLegalModal()"
+                    class="px-5 py-2 rounded-full bg-terracotta-600 text-white font-extrabold text-xs">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT ENGINE: SUPABASE, RAZORPAY, WEB AUDIO, PARTICLES & BUILDER -->
+    <!-- ===================================================================== -->
+    <script>
+        // -----------------------------------------------------------------------
+        // 1. PLATFORM BACKEND CONFIGURATION (Paste your live keys or use UI modal)
+        // -----------------------------------------------------------------------
+        const DEFAULT_PLATFORM_CONFIG = {
+            SUPABASE_URL: '',      // e.g. 'https://your-project.supabase.co'
+            SUPABASE_ANON_KEY: '', // e.g. 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBvenR5eWlmcXltaHVpdWJ6aXJ4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNzcwMDAsImV4cCI6MjExMTc1MzAwMH0.fet_toVJRBUNjn6gJH4fe5djV3nLz21EVSjBcoLpk88'
+            RAZORPAY_KEY_ID: ''    // e.g. 'rzp_test_U72x7u1mek9kFr'
+        };
+
+        let platformConfig = { ...DEFAULT_PLATFORM_CONFIG };
+        let supabaseClient = null;
+
+        function loadPlatformConfig() {
+            try {
+                const saved = JSON.parse(localStorage.getItem('ourmoments_cfg') || '{}');
+                platformConfig = {
+                    SUPABASE_URL: saved.SUPABASE_URL || DEFAULT_PLATFORM_CONFIG.SUPABASE_URL,
+                    SUPABASE_ANON_KEY: saved.SUPABASE_ANON_KEY || DEFAULT_PLATFORM_CONFIG.SUPABASE_ANON_KEY,
+                    RAZORPAY_KEY_ID: saved.RAZORPAY_KEY_ID || DEFAULT_PLATFORM_CONFIG.RAZORPAY_KEY_ID
+                };
+            } catch (e) {
+                console.warn('Config load skipped:', e);
+            }
+            initSupabaseClient();
+        }
+
+        function initSupabaseClient() {
+            const dot = document.getElementById('backend-status-dot');
+            const badge = document.getElementById('checkout-mode-badge');
+            if (platformConfig.SUPABASE_URL && platformConfig.SUPABASE_ANON_KEY && window.supabase) {
+                supabaseClient = window.supabase.createClient(platformConfig.SUPABASE_URL, platformConfig.SUPABASE_ANON_KEY);
+                if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+                if (badge) {
+                    badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold';
+                    badge.textContent = '🟢 Live Supabase + Razorpay';
+                }
+            } else {
+                supabaseClient = null;
+                if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+                if (badge) {
+                    badge.className = 'px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-extrabold';
+                    badge.textContent = '⚡ Instant Demo Mode';
+                }
+            }
+        }
+
+        function openConfigModal() {
+            document.getElementById('cfg-supabase-url').value = platformConfig.SUPABASE_URL;
+            document.getElementById('cfg-supabase-key').value = platformConfig.SUPABASE_ANON_KEY;
+            document.getElementById('cfg-razorpay-key').value = platformConfig.RAZORPAY_KEY_ID;
+            document.getElementById('config-modal').classList.remove('hidden');
+        }
+
+        function closeConfigModal() {
+            document.getElementById('config-modal').classList.add('hidden');
+        }
+
+        function savePlatformConfig() {
+            const cfg = {
+                SUPABASE_URL: document.getElementById('cfg-supabase-url').value.trim(),
+                SUPABASE_ANON_KEY: document.getElementById('cfg-supabase-key').value.trim(),
+                RAZORPAY_KEY_ID: document.getElementById('cfg-razorpay-key').value.trim()
+            };
+            localStorage.setItem('ourmoments_cfg', JSON.stringify(cfg));
+            loadPlatformConfig();
+            closeConfigModal();
+            showToast(supabaseClient ? '✅ Live Supabase backend connected!' : '⚡ Saved! Running in Instant Demo Mode.');
+        }
+
+        function clearPlatformConfig() {
+            localStorage.removeItem('ourmoments_cfg');
+            platformConfig = { ...DEFAULT_PLATFORM_CONFIG };
+            initSupabaseClient();
+            closeConfigModal();
+            showToast('↻ Reset to Instant Demo Mode.');
+        }
+
+        // -----------------------------------------------------------------------
+        // 2. TOAST NOTIFICATION SYSTEM (No alert() anywhere)
+        // -----------------------------------------------------------------------
+        let toastTimer = null;
+        function showToast(msg) {
+            const banner = document.getElementById('toast-banner');
+            document.getElementById('toast-message').textContent = msg;
+            banner.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(hideToast, 4500);
+        }
+        function hideToast() {
+            document.getElementById('toast-banner').classList.add('hidden');
+        }
+
+        // -----------------------------------------------------------------------
+        // 3. CENTRALIZED APPLICATION STATE (Pre-loaded for NIRUJA & Vishal)
+        // -----------------------------------------------------------------------
+        const state = {
+            recipient: 'NIRUJA',
+            sender: 'Vishal',
+            age: '23',
+            cakeFlavor: 'chocolate',
+            balloons: [
+                'You make ordinary days feel special',
+                'My worst days get shorter when you call',
+                'You believed in me when I didn’t',
+                'You remember the little things I forget',
+                'I love you so much goli'
+            ],
+            scratchReward: '1 Unlimited Candlelight Dinner Date + Midnight Ice Cream Pass 🍨✨',
+            letter: `I keep thinking about how lucky I got with you. You have seen me at my worst and stayed anyway, and I do not say thank you nearly enough for that 🤍 This year, I hope life is gentle with you... Happy 23rd Birthday, Niruja!`,
+            memories: [
+                {
+                    caption: 'Our favorite sunset laugh ✨',
+                    bg: 'linear-gradient(135deg, #FF9A9E 0%, #FECFEF 100%)',
+                    emoji: '🌅💑',
+                    imgData: null,
+                    fileBlob: null
+                },
+                {
+                    caption: 'Coffee dates & endless talks ☕',
+                    bg: 'linear-gradient(120deg, #F6D365 0%, #FDA085 100%)',
+                    emoji: '☕🤍',
+                    imgData: null,
+                    fileBlob: null
+                },
+                {
+                    caption: 'Celebrating 23 years of you 🎂',
+                    bg: 'linear-gradient(135deg, #A18CD1 0%, #FBC2EB 100%)',
+                    emoji: '✨🥂',
+                    imgData: null,
+                    fileBlob: null
+                }
+            ],
+            price: 99,
+            promoCode: ''
+        };
+
+        // Hydrate from either Supabase short slug (?c=slug) or fallback query parameters
+        async function hydrateCardFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            const slug = params.get('c');
+
+            if (slug && supabaseClient) {
+                try {
+                    const { data, error } = await supabaseClient
+                        .from('cards')
+                        .select('*')
+                        .eq('slug', slug)
+                        .single();
+
+                    if (!error && data) {
+                        state.recipient = data.recipient_name;
+                        state.sender = data.sender_name;
+                        state.age = data.turning_age || '23';
+                        state.cakeFlavor = data.cake_flavor || 'chocolate';
+                        if (Array.isArray(data.balloon_notes) && data.balloon_notes.length === 5) {
+                            state.balloons = data.balloon_notes;
+                        }
+                        state.scratchReward = data.scratch_reward || state.scratchReward;
+                        state.letter = data.letter_text || state.letter;
+
+                        if (Array.isArray(data.photo_urls) && data.photo_urls.length > 0) {
+                            state.memories = data.photo_urls.map((item, idx) => {
+                                const url = typeof item === 'string' ? item : item.url;
+                                const cap = typeof item === 'object' && item.caption ? item.caption : `Sweet Memory #${idx + 1} 💖`;
+                                return { caption: cap, bg: '', emoji: '📸', imgData: url, fileBlob: null };
+                            });
+                        }
+                        initBuilderForm();
+                        syncDOM();
+                        switchAppMode('preview');
+                        return;
+                    }
+                } catch (err) {
+                    console.warn('Supabase fetch error:', err);
+                }
+            }
+
+            // Fallback URL query hydration (for Demo Mode shared links)
+            try {
+                if (params.get('to')) state.recipient = params.get('to');
+                if (params.get('from')) state.sender = params.get('from');
+                if (params.get('age')) state.age = params.get('age');
+                if (params.get('cake')) state.cakeFlavor = params.get('cake');
+                if (params.get('gift')) state.scratchReward = params.get('gift');
+                if (params.get('letter')) state.letter = params.get('letter');
+                if (params.get('b')) {
+                    const arr = JSON.parse(decodeURIComponent(params.get('b')));
+                    if (Array.isArray(arr) && arr.length === 5) state.balloons = arr;
+                }
+                if (params.get('mode') === 'preview') {
+                    switchAppMode('preview');
+                }
+            } catch (err) {
+                console.warn('Query param hydration skipped:', err);
+            }
+        }
+
+        // -----------------------------------------------------------------------
+        // 4. WEB AUDIO API SYNTHESIZER (Music, Chimes, Pops, Applause, Blow)
+        // -----------------------------------------------------------------------
+        let audioCtx = null;
+        let soundEnabled = true;
+
+        function ensureAudio() {
+            if (!audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (AC) audioCtx = new AC();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleAudio() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-icon-on').classList.toggle('hidden', !soundEnabled);
+            document.getElementById('sound-icon-off').classList.toggle('hidden', soundEnabled);
+            if (soundEnabled) {
+                ensureAudio();
+                playNote(523.25, 0.15);
+            }
+        }
+
+        function playNote(freq, dur = 0.25, delay = 0, type = 'sine', vol = 0.13) {
+            if (!soundEnabled) return;
+            ensureAudio();
+            if (!audioCtx) return;
+            const t = audioCtx.currentTime + delay;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.0001, t);
+            gain.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + dur + 0.02);
+        }
+
+        function playBirthdaySong() {
+            const melody = [
+                [261.63, 0.22, 0.00], [261.63, 0.22, 0.26], [293.66, 0.45, 0.52],
+                [261.63, 0.45, 1.02], [349.23, 0.45, 1.52], [329.63, 0.85, 2.02]
+            ];
+            melody.forEach(([f, d, delay]) => playNote(f, d, delay, 'triangle', 0.14));
+        }
+
+        function playBowReleaseSound() {
+            if (!soundEnabled) return;
+            ensureAudio();
+            if (!audioCtx) return;
+            const t = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(190, t);
+            osc.frequency.exponentialRampToValueAtTime(760, t + 0.24);
+            gain.gain.setValueAtTime(0.09, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + 0.28);
+
+            setTimeout(() => {
+                playNote(523.25, 0.35, 0);
+                playNote(659.25, 0.35, 0.06);
+                playNote(783.99, 0.45, 0.12);
+                playNote(1046.5, 0.60, 0.18);
+            }, 230);
+        }
+
+        function playPopSFX() {
+            if (!soundEnabled) return;
+            ensureAudio();
+            if (!audioCtx) return;
+            const t = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(360, t);
+            osc.frequency.exponentialRampToValueAtTime(55, t + 0.08);
+            gain.gain.setValueAtTime(0.26, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + 0.1);
+            playNote(783.99, 0.2, 0.04);
+        }
+
+        function playWindBlowSFX() {
+            if (!soundEnabled) return;
+            ensureAudio();
+            if (!audioCtx) return;
+            const len = audioCtx.sampleRate * 0.45;
+            const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+            const ch = buf.getChannelData(0);
+            for (let i = 0; i < len; i++) {
+                ch[i] = (Math.random() * 2 - 1) * Math.sin((i / len) * Math.PI);
+            }
+            const src = audioCtx.createBufferSource();
+            src.buffer = buf;
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(380, audioCtx.currentTime);
+            const gain = audioCtx.createGain();
+            gain.gain.setValueAtTime(0.22, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.45);
+            src.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+            src.start();
+        }
+
+        // -----------------------------------------------------------------------
+        // 5. PARTICLE / CONFETTI / FLOATING PETALS CANVAS ENGINE
+        // -----------------------------------------------------------------------
+        const fxCanvas = document.getElementById('global-fx-canvas');
+        const fxCtx = fxCanvas.getContext('2d');
+        let burstParticles = [];
+        let floatingPetals = [];
+
+        function resizeFX() {
+            fxCanvas.width = window.innerWidth;
+            fxCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeFX);
+        resizeFX();
+
+        for (let i = 0; i < 20; i++) {
+            floatingPetals.push({
+                x: Math.random() * window.innerWidth,
+                y: Math.random() * window.innerHeight,
+                r: 4 + Math.random() * 5,
+                vy: -0.25 - Math.random() * 0.45,
+                vx: (Math.random() - 0.5) * 0.35,
+                alpha: 0.15 + Math.random() * 0.25,
+                color: ['#F43F5E', '#D4AF37', '#FB7185', '#DC6339'][i % 4]
+            });
+        }
+
+        function launchParticles(x, y, count = 45, heartsOnly = false) {
+            const palette = ['#F43F5E', '#FBBF24', '#34D399', '#60A5FA', '#A78BFA', '#FB7185', '#FFFBEB'];
+            for (let i = 0; i < count; i++) {
+                const ang = Math.random() * Math.PI * 2;
+                const spd = 2.5 + Math.random() * 7;
+                burstParticles.push({
+                    x, y,
+                    vx: Math.cos(ang) * spd,
+                    vy: Math.sin(ang) * spd - 2.2,
+                    g: 0.17,
+                    size: 5 + Math.random() * 5.5,
+                    color: palette[Math.floor(Math.random() * palette.length)],
+                    alpha: 1,
+                    rot: Math.random() * 360,
+                    vRot: (Math.random() - 0.5) * 11,
+                    isHeart: heartsOnly ? true : Math.random() > 0.62
+                });
+            }
+        }
+
+        function drawMiniHeart(ctx, x, y, s, color, alpha) {
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            const topH = s * 0.3;
+            ctx.moveTo(x, y + topH);
+            ctx.bezierCurveTo(x, y, x - s / 2, y, x - s / 2, y + topH);
+            ctx.bezierCurveTo(x - s / 2, y + (s + topH) / 2, x, y + (s + topH) / 1.3, x, y + s);
+            ctx.bezierCurveTo(x, y + (s + topH) / 1.3, x + s / 2, y + (s + topH) / 2, x + s / 2, y + topH);
+            ctx.bezierCurveTo(x + s / 2, y, x, y, x, y + topH);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function loopFX() {
+            fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+
+            floatingPetals.forEach(p => {
+                p.y += p.vy;
+                p.x += p.vx;
+                if (p.y < -15) {
+                    p.y = fxCanvas.height + 15;
+                    p.x = Math.random() * fxCanvas.width;
+                }
+                drawMiniHeart(fxCtx, p.x, p.y, p.r * 1.7, p.color, p.alpha);
+            });
+
+            for (let i = burstParticles.length - 1; i >= 0; i--) {
+                const p = burstParticles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.g;
+                p.rot += p.vRot;
+                p.alpha -= 0.015;
+                if (p.alpha <= 0) {
+                    burstParticles.splice(i, 1);
+                    continue;
+                }
+                if (p.isHeart) {
+                    drawMiniHeart(fxCtx, p.x, p.y, p.size * 1.5, p.color, p.alpha);
+                } else {
+                    fxCtx.save();
+                    fxCtx.translate(p.x, p.y);
+                    fxCtx.rotate((p.rot * Math.PI) / 180);
+                    fxCtx.globalAlpha = p.alpha;
+                    fxCtx.fillStyle = p.color;
+                    fxCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+                    fxCtx.restore();
+                }
+            }
+            requestAnimationFrame(loopFX);
+        }
+        requestAnimationFrame(loopFX);
+
+        // -----------------------------------------------------------------------
+        // 6. MODE SWITCHING (STOREFRONT <-> 7-STAGE CELEBRATION PREVIEW)
+        // -----------------------------------------------------------------------
+        let celebStage = 1;
+        const totalCelebStages = 7;
+
+        function switchAppMode(mode) {
+            const sfView = document.getElementById('view-storefront');
+            const pvView = document.getElementById('view-preview');
+            const btnSf = document.getElementById('nav-btn-storefront');
+            const btnPv = document.getElementById('nav-btn-preview');
+
+            if (mode === 'storefront') {
+                sfView.classList.remove('hidden');
+                pvView.classList.add('hidden');
+                btnSf.className = 'px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold transition bg-terracotta-600 text-white shadow-sm';
+                btnPv.className = 'px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition text-espresso-800 hover:text-terracotta-700 flex items-center gap-1.5';
+                syncDOM();
+            } else {
+                sfView.classList.add('hidden');
+                pvView.classList.remove('hidden');
+                btnPv.className = 'px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold transition bg-terracotta-600 text-white shadow-sm flex items-center gap-1.5';
+                btnSf.className = 'px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition text-espresso-800 hover:text-terracotta-700';
+                syncDOM();
+                goToCelebrationStage(1);
+            }
+        }
+
+        function syncDOM() {
+            document.querySelectorAll('.recipient-name').forEach(el => el.textContent = state.recipient || 'NIRUJA');
+            document.querySelectorAll('.sender-name').forEach(el => el.textContent = state.sender || 'Vishal');
+            document.querySelectorAll('.turning-age').forEach(el => el.textContent = state.age || '23');
+            const sealEl = document.getElementById('c-seal-letter');
+            if (sealEl) sealEl.textContent = (state.recipient || 'N').charAt(0).toUpperCase();
+            const prizeEl = document.getElementById('c-scratch-prize-text');
+            if (prizeEl) prizeEl.textContent = state.scratchReward;
+
+            applyCakeColors(state.cakeFlavor);
+        }
+
+        function renderProgressPills() {
+            const bar = document.getElementById('celeb-progress-bar');
+            if (!bar) return;
+            bar.innerHTML = '';
+            for (let i = 1; i <= totalCelebStages; i++) {
+                const dot = document.createElement('button');
+                dot.onclick = () => goToCelebrationStage(i);
+                dot.className = `h-2 rounded-full transition-all ${i === celebStage ? 'w-5 bg-amber-300' : (i < celebStage ? 'w-2 bg-white/80' : 'w-2 bg-white/30')
+                    }`;
+                dot.title = `Stage ${i}`;
+                bar.appendChild(dot);
+            }
+        }
+
+        function goToCelebrationStage(num) {
+            celebStage = num;
+            document.querySelectorAll('.c-stage').forEach((sec, idx) => {
+                sec.classList.toggle('hidden', idx + 1 !== num);
+            });
+
+            const backBtn = document.getElementById('celeb-back-btn');
+            backBtn.classList.toggle('hidden', num === 1);
+            renderProgressPills();
+
+            if (num === 1) resetCupidBow();
+            if (num === 2) {
+                launchParticles(fxCanvas.width / 2, fxCanvas.height * 0.35, 50, false);
+                playBirthdaySong();
+            }
+            if (num === 3) resetCakeInteraction();
+            if (num === 4) renderBalloons();
+            if (num === 5) initScratchCard();
+            if (num === 6) renderPolaroidStrip();
+            if (num === 7) resetEnvelope();
+        }
+
+        function prevCelebrationStage() {
+            if (celebStage > 1) goToCelebrationStage(celebStage - 1);
+        }
+
+        // -----------------------------------------------------------------------
+        // 7. STAGE 1: CUPID'S BOW & TRAJECTORY PHYSICS
+        // -----------------------------------------------------------------------
+        let arrowFired = false;
+        let draggingBow = false;
+        let dragOrigin = { x: 0, y: 0 };
+
+        function resetCupidBow() {
+            arrowFired = false;
+            document.getElementById('launched-arrow').classList.add('hidden');
+            document.getElementById('svg-knocked-arrow').style.opacity = '1';
+            document.getElementById('svg-bowstring').setAttribute('d', 'M18 76 Q 80 76 142 76');
+            document.getElementById('svg-knocked-arrow').setAttribute('transform', 'translate(0,0)');
+            document.getElementById('bow-trajectory').classList.add('hidden');
+        }
+
+        const bowZone = document.getElementById('bow-touch-zone');
+        bowZone.addEventListener('pointerdown', (e) => {
+            if (arrowFired) return;
+            ensureAudio();
+            draggingBow = true;
+            dragOrigin = { x: e.clientX, y: e.clientY };
+            document.getElementById('bow-trajectory').classList.remove('hidden');
+            bowZone.setPointerCapture(e.pointerId);
+        });
+
+        bowZone.addEventListener('pointermove', (e) => {
+            if (!draggingBow || arrowFired) return;
+            // Pull smoothly along the vertical axis (downward pull or any drag distance)
+            const dy = e.clientY - dragOrigin.y;
+            const dist = Math.min(38, Math.max(0, dy > 0 ? dy : Math.hypot(e.clientX - dragOrigin.x, dy) * 0.75));
+            // Quadratic Bezier midpoint moves down by 2 * dist so the string vertex sits right at (80, 76 + dist)
+            document.getElementById('svg-bowstring').setAttribute('d', `M18 76 Q 80 ${76 + dist * 2} 142 76`);
+            document.getElementById('svg-knocked-arrow').setAttribute('transform', `translate(0, ${dist})`);
+        });
+
+        bowZone.addEventListener('pointerup', () => {
+            if (!draggingBow) return;
+            draggingBow = false;
+            document.getElementById('bow-trajectory').classList.add('hidden');
+            fireCupidBow();
+        });
+
+        function fireCupidBow() {
+            if (arrowFired) return;
+            arrowFired = true;
+            playBowReleaseSound();
+
+            // Snap bowstring back to straight resting position
+            document.getElementById('svg-bowstring').setAttribute('d', 'M18 76 Q 80 76 142 76');
+            document.getElementById('svg-knocked-arrow').style.opacity = '0';
+
+            // Launch arrow straight vertically from bow center into the glowing heart center
+            const arrow = document.getElementById('launched-arrow');
+            arrow.classList.remove('hidden');
+            arrow.style.transition = 'none';
+            arrow.style.transform = 'translateY(170px)';
+
+            requestAnimationFrame(() => {
+                arrow.style.transition = 'transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)';
+                arrow.style.transform = 'translateY(8px)';
+            });
+
+            setTimeout(() => {
+                const rect = document.getElementById('target-heart-el').getBoundingClientRect();
+                launchParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 65, true);
+                document.getElementById('target-heart-el').style.transform = 'scale(1.22)';
+            }, 270);
+
+            setTimeout(() => {
+                document.getElementById('target-heart-el').style.transform = 'scale(1)';
+                goToCelebrationStage(2);
+            }, 1000);
+        }
+
+        // -----------------------------------------------------------------------
+        // 8. STAGE 2: TAP-TO-BURST FIREWORKS ON CRIMSON SPLASH
+        // -----------------------------------------------------------------------
+        function spawnTapFirework(e) {
+            playNote(587.33 + Math.random() * 300, 0.25);
+            launchParticles(e.clientX, e.clientY, 38, false);
+        }
+
+        // -----------------------------------------------------------------------
+        // 9. STAGE 3: CAKE (LIGHT -> MIC/TAP BLOW -> SLICE)
+        // -----------------------------------------------------------------------
+        let cakePhase = 'unlit';
+
+        const cakeThemes = {
+            chocolate: { bot: '#4A2511', top: '#5C2E16', mid: '#FDE68A', drip: '#FFFBEB' },
+            strawberry: { bot: '#F472B6', top: '#F9A8D4', mid: '#FFF1F2', drip: '#FFE4E6' },
+            vanilla: { bot: '#FCD34D', top: '#FDE68A', mid: '#FEF3C7', drip: '#FFFFFF' }
+        };
+
+        function applyCakeColors(flavor) {
+            const c = cakeThemes[flavor] || cakeThemes.chocolate;
+            document.getElementById('svg-cake-bot').setAttribute('fill', c.bot);
+            document.getElementById('svg-cake-top').setAttribute('fill', c.top);
+            document.getElementById('svg-cake-mid').setAttribute('fill', c.mid);
+            document.getElementById('svg-cake-drip').setAttribute('fill', c.drip);
+        }
+
+        function resetCakeInteraction() {
+            cakePhase = 'unlit';
+            document.getElementById('svg-flame').classList.add('hidden');
+            document.getElementById('svg-smoke').classList.add('hidden');
+            document.getElementById('c-candle-aura').classList.add('hidden');
+            document.getElementById('svg-cake-slice').classList.add('hidden');
+            document.getElementById('cake-knife-el').classList.add('hidden');
+            document.getElementById('btn-mic-blow').classList.add('hidden');
+
+            document.getElementById('c-cake-heading').innerHTML = `Light the candle, <span class="recipient-name text-amber-300">${state.recipient}</span>`;
+            document.getElementById('c-cake-sub').textContent = `Tap below to light up your ${state.age}rd birthday wish!`;
+            document.getElementById('c-cake-btn').textContent = '🔥 Light the Candle';
+        }
+
+        function progressCakeInteraction() {
+            if (cakePhase === 'unlit') {
+                cakePhase = 'lit';
+                playNote(659.25, 0.25);
+                document.getElementById('svg-flame').classList.remove('hidden');
+                document.getElementById('c-candle-aura').classList.remove('hidden');
+                document.getElementById('btn-mic-blow').classList.remove('hidden');
+                document.getElementById('c-cake-heading').textContent = 'Close your eyes & make a wish ✨';
+                document.getElementById('c-cake-sub').textContent = 'Tap to blow out the candle (or blow into your mic!)';
+                document.getElementById('c-cake-btn').textContent = '💨 Blow Out Candle';
+            } else if (cakePhase === 'lit') {
+                blowOutCandle();
+            } else if (cakePhase === 'blown') {
+                cakePhase = 'sliced';
+                playBirthdaySong();
+                const knife = document.getElementById('cake-knife-el');
+                knife.classList.remove('hidden');
+                knife.style.transform = 'translate(-55px, 65px) rotate(-35deg)';
+                setTimeout(() => {
+                    document.getElementById('svg-cake-slice').classList.remove('hidden');
+                    knife.classList.add('hidden');
+                    knife.style.transform = 'none';
+                }, 420);
+
+                document.getElementById('c-cake-heading').innerHTML = `Happy Birthday, <span class="text-amber-300">${state.recipient}!</span> 🥳`;
+                document.getElementById('c-cake-sub').textContent = 'First slice is yours! Next: 5 secret love balloons.';
+                document.getElementById('c-cake-btn').textContent = '🎈 Pop the Balloons →';
+                launchParticles(fxCanvas.width / 2, fxCanvas.height * 0.45, 70, false);
+            } else {
+                goToCelebrationStage(4);
+            }
+        }
+
+        function blowOutCandle() {
+            if (cakePhase !== 'lit') return;
+            cakePhase = 'blown';
+            playWindBlowSFX();
+            document.getElementById('svg-flame').classList.add('hidden');
+            document.getElementById('c-candle-aura').classList.add('hidden');
+            document.getElementById('btn-mic-blow').classList.add('hidden');
+            document.getElementById('svg-smoke').classList.remove('hidden');
+
+            document.getElementById('c-cake-heading').textContent = 'Wish sent to the stars! 🌟';
+            document.getElementById('c-cake-sub').textContent = 'Now tap to slice your birthday cake!';
+            document.getElementById('c-cake-btn').textContent = '🔪 Slice the Cake';
+            launchParticles(fxCanvas.width / 2, fxCanvas.height * 0.4, 32, false);
+        }
+
+        async function enableMicBlow() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                const micCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const src = micCtx.createMediaStreamSource(stream);
+                const analyser = micCtx.createAnalyser();
+                analyser.fftSize = 256;
+                src.connect(analyser);
+                const data = new Uint8Array(analyser.frequencyBinCount);
+                const btn = document.getElementById('btn-mic-blow');
+                btn.textContent = '🎙️ Listening... Blow at your mic!';
+
+                const checkBlow = () => {
+                    if (cakePhase !== 'lit') {
+                        stream.getTracks().forEach(t => t.stop());
+                        return;
+                    }
+                    analyser.getByteFrequencyData(data);
+                    const avg = data.reduce((a, b) => a + b, 0) / data.length;
+                    if (avg > 48) {
+                        stream.getTracks().forEach(t => t.stop());
+                        blowOutCandle();
+                    } else {
+                        requestAnimationFrame(checkBlow);
+                    }
+                };
+                checkBlow();
+            } catch (e) {
+                document.getElementById('btn-mic-blow').textContent = 'Tap button below to blow candle 💨';
+            }
+        }
+
+        // -----------------------------------------------------------------------
+        // 10. STAGE 4: POP THE 5 BALLOONS
+        // -----------------------------------------------------------------------
+        let poppedBalloons = new Set();
+        const balloonStyles = [
+            { fill: '#F472B6', shine: '#FBCFE8', x: '15%', y: '8%', delay: '0s' },
+            { fill: '#FACC15', shine: '#FEF08A', x: '31%', y: '32%', delay: '0.35s' },
+            { fill: '#A78BFA', shine: '#DDD6FE', x: '50%', y: '14%', delay: '0.7s' },
+            { fill: '#2DD4BF', shine: '#99F6E4', x: '69%', y: '30%', delay: '0.2s' },
+            { fill: '#FB923C', shine: '#FED7AA', x: '85%', y: '10%', delay: '0.55s' }
+        ];
+
+        function renderBalloons() {
+            const sky = document.getElementById('c-balloons-sky');
+            const stack = document.getElementById('c-reasons-stack');
+            const leftEl = document.getElementById('c-balloons-left');
+            const contBtn = document.getElementById('c-balloons-continue');
+            const tipEl = document.getElementById('c-balloons-tip');
+
+            const left = 5 - poppedBalloons.size;
+            leftEl.textContent = left;
+            sky.innerHTML = '';
+
+            balloonStyles.forEach((b, idx) => {
+                if (poppedBalloons.has(idx)) return;
+                const btn = document.createElement('button');
+                btn.style.left = b.x;
+                btn.style.top = b.y;
+                btn.style.animationDelay = b.delay;
+                btn.className = 'absolute -translate-x-1/2 animate-float cursor-pointer transition-transform active:scale-75 focus:outline-none';
+                btn.onclick = (ev) => handlePopBalloon(idx, ev);
+                btn.innerHTML = `
+          <svg class="w-16 h-24 drop-shadow-xl" viewBox="0 0 80 115" fill="none">
+            <ellipse cx="40" cy="38" rx="29" ry="34" fill="${b.fill}"/>
+            <ellipse cx="29" cy="24" rx="7" ry="12" transform="rotate(-25 29 24)" fill="${b.shine}" fill-opacity="0.65"/>
+            <polygon points="36,71 44,71 40,78" fill="${b.fill}"/>
+            <path d="M40 78 Q 34 93, 42 103 T 38 113" stroke="rgba(255,255,255,0.55)" stroke-width="1.8" fill="none"/>
+          </svg>
+        `;
+                sky.appendChild(btn);
+            });
+
+            if (left === 0) {
+                sky.classList.add('h-10');
+                sky.classList.remove('h-44');
+                sky.innerHTML = `<p class="font-serif italic text-amber-300 text-base animate-pop">...and a thousand more reasons 💛</p>`;
+                contBtn.classList.remove('hidden');
+                contBtn.classList.add('flex');
+                tipEl.classList.add('hidden');
+            } else {
+                sky.classList.remove('h-10');
+                sky.classList.add('h-44');
+                contBtn.classList.add('hidden');
+                contBtn.classList.remove('flex');
+                tipEl.classList.remove('hidden');
+            }
+
+            stack.innerHTML = '';
+            Array.from(poppedBalloons).forEach((bIdx, order) => {
+                const card = document.createElement('div');
+                card.className = 'p-3 rounded-2xl bg-white/10 backdrop-blur-md border border-amber-300/30 animate-pop text-left';
+                card.innerHTML = `
+          <div class="flex items-center justify-between mb-0.5">
+            <span class="px-2 py-0.5 rounded-full bg-rose-500/35 text-amber-200 text-[10px] font-extrabold uppercase tracking-wider">
+              Reason No.${order + 1} 💘
+            </span>
+            <span class="text-amber-300 text-xs">✨</span>
+          </div>
+          <p class="text-xs sm:text-sm font-semibold text-white">${state.balloons[bIdx]}</p>
+        `;
+                stack.appendChild(card);
+            });
+        }
+
+        function handlePopBalloon(idx, ev) {
+            if (poppedBalloons.has(idx)) return;
+            poppedBalloons.add(idx);
+            playPopSFX();
+            const rect = ev.currentTarget.getBoundingClientRect();
+            launchParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 26, true);
+            renderBalloons();
+        }
+
+        // -----------------------------------------------------------------------
+        // 11. STAGE 5: HTML5 CANVAS SCRATCH-TO-REVEAL GOLD FOIL VOUCHER
+        // -----------------------------------------------------------------------
+        let isScratching = false;
+        let scratchCompleted = false;
+
+        function initScratchCard() {
+            scratchCompleted = false;
+            const canvas = document.getElementById('scratch-foil-canvas');
+            if (!canvas) return;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width || 300;
+            canvas.height = rect.height || 224;
+            const ctx = canvas.getContext('2d');
+
+            const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            grad.addColorStop(0, '#D4AF37');
+            grad.addColorStop(0.35, '#F5E08E');
+            grad.addColorStop(0.7, '#C59B27');
+            grad.addColorStop(1, '#E8C868');
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = 'rgba(44, 26, 18, 0.72)';
+            ctx.font = '800 15px "Plus Jakarta Sans", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('✨ SCRATCH HERE ✨', canvas.width / 2, canvas.height / 2 - 4);
+            ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(`A secret birthday gift for ${state.recipient}`, canvas.width / 2, canvas.height / 2 + 16);
+        }
+
+        function resetScratchFoil() {
+            initScratchCard();
+        }
+
+        const foilCanvas = document.getElementById('scratch-foil-canvas');
+        function scratchAt(clientX, clientY) {
+            const rect = foilCanvas.getBoundingClientRect();
+            const x = clientX - rect.left;
+            const y = clientY - rect.top;
+            const ctx = foilCanvas.getContext('2d');
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.beginPath();
+            ctx.arc(x, y, 22, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (!scratchCompleted && Math.random() > 0.75) {
+                playNote(700 + Math.random() * 250, 0.06, 0, 'sine', 0.04);
+            }
+        }
+
+        foilCanvas.addEventListener('pointerdown', (e) => {
+            isScratching = true;
+            foilCanvas.setPointerCapture(e.pointerId);
+            scratchAt(e.clientX, e.clientY);
+        });
+        foilCanvas.addEventListener('pointermove', (e) => {
+            if (!isScratching) return;
+            scratchAt(e.clientX, e.clientY);
+        });
+        foilCanvas.addEventListener('pointerup', () => {
+            if (!isScratching) return;
+            isScratching = false;
+            checkScratchProgress();
+        });
+
+        function checkScratchProgress() {
+            if (scratchCompleted) return;
+            const ctx = foilCanvas.getContext('2d');
+            const pixels = ctx.getImageData(0, 0, foilCanvas.width, foilCanvas.height).data;
+            let transparent = 0;
+            for (let i = 3; i < pixels.length; i += 16) {
+                if (pixels[i] === 0) transparent++;
+            }
+            if (transparent / (pixels.length / 16) > 0.45) {
+                scratchCompleted = true;
+                ctx.clearRect(0, 0, foilCanvas.width, foilCanvas.height);
+                playBirthdaySong();
+                const rect = foilCanvas.getBoundingClientRect();
+                launchParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 50, true);
+            }
+        }
+
+        // -----------------------------------------------------------------------
+        // 12. STAGE 6: FAIRY LIGHTS POLAROID GALLERY
+        // -----------------------------------------------------------------------
+        function renderPolaroidStrip() {
+            const strip = document.getElementById('c-polaroid-strip');
+            if (!strip) return;
+            strip.innerHTML = '';
+            const tilts = ['-3deg', '2.5deg', '-2deg', '3deg', '-1.5deg'];
+
+            state.memories.forEach((m, i) => {
+                const card = document.createElement('div');
+                card.style.setProperty('--rot', tilts[i % tilts.length]);
+                card.onclick = () => openLightbox(m);
+                card.className = 'polaroid-card snap-center shrink-0 w-48 bg-white p-2.5 pb-4 rounded-xl shadow-lg border border-peach-200 cursor-pointer hover:scale-105 transition-transform';
+
+                const art = m.imgData
+                    ? `<img src="${m.imgData}" alt="${m.caption}" class="w-full h-full object-cover" />`
+                    : `<div class="w-full h-full flex items-center justify-center text-4xl" style="background:${m.bg}">${m.emoji}</div>`;
+
+                card.innerHTML = `
+          <div class="w-2.5 h-5 bg-amber-800 rounded-sm mx-auto -mt-4 mb-1.5 shadow"></div>
+          <div class="w-full aspect-square rounded-lg overflow-hidden bg-peach-100">${art}</div>
+          <p class="font-hand text-lg font-bold text-espresso-900 text-center mt-2 truncate">${m.caption}</p>
+        `;
+                strip.appendChild(card);
+            });
+        }
+
+        function openLightbox(mem) {
+            playNote(659.25, 0.2);
+            const vis = document.getElementById('lb-visual');
+            vis.innerHTML = mem.imgData
+                ? `<img src="${mem.imgData}" class="w-full h-full object-cover" />`
+                : `<div class="w-full h-full flex items-center justify-center text-6xl" style="background:${mem.bg}">${mem.emoji}</div>`;
+            document.getElementById('lb-caption').textContent = mem.caption;
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+        }
+
+        // -----------------------------------------------------------------------
+        // 13. STAGE 7: WAX-SEALED ENVELOPE & TYPEWRITER LETTER
+        // -----------------------------------------------------------------------
+        let letterInterval = null;
+
+        function resetEnvelope() {
+            clearInterval(letterInterval);
+            const env = document.getElementById('c-envelope-box');
+            const card = document.getElementById('c-stationery-card');
+            const foot = document.getElementById('c-finale-footer');
+            env.classList.remove('hidden', 'env-opened');
+            card.classList.add('hidden');
+            foot.classList.add('hidden');
+            foot.classList.remove('flex');
+        }
+
+        function unsealBirthdayEnvelope() {
+            const env = document.getElementById('c-envelope-box');
+            if (env.classList.contains('env-opened')) return;
+            env.classList.add('env-opened');
+            playNote(523.25, 0.3, 0);
+            playNote(659.25, 0.3, 0.1);
+            playNote(783.99, 0.4, 0.2);
+
+            const r = env.getBoundingClientRect();
+            launchParticles(r.left + r.width / 2, r.top + r.height / 2, 42, true);
+
+            setTimeout(() => {
+                env.classList.add('hidden');
+                document.getElementById('c-stationery-card').classList.remove('hidden');
+                typeBirthdayLetter();
+            }, 650);
+        }
+
+        function typeBirthdayLetter() {
+            clearInterval(letterInterval);
+            const target = document.getElementById('c-typed-message');
+            const signoff = document.getElementById('c-letter-signoff');
+            const footer = document.getElementById('c-finale-footer');
+            target.textContent = '';
+            signoff.classList.add('opacity-0');
+
+            const txt = state.letter;
+            let i = 0;
+            letterInterval = setInterval(() => {
+                if (i < txt.length) {
+                    target.textContent += txt.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(letterInterval);
+                    signoff.classList.remove('opacity-0');
+                    footer.classList.remove('hidden');
+                    footer.classList.add('flex');
+                }
+            }, 22);
+        }
+
+        function launchFinaleConfetti() {
+            playBirthdaySong();
+            launchParticles(fxCanvas.width * 0.3, fxCanvas.height * 0.4, 55, false);
+            launchParticles(fxCanvas.width * 0.7, fxCanvas.height * 0.4, 55, false);
+            setTimeout(() => launchParticles(fxCanvas.width * 0.5, fxCanvas.height * 0.3, 75, true), 250);
+        }
+
+        // -----------------------------------------------------------------------
+        // 14. STOREFRONT 5-STEP BUILDER & IMAGE COMPRESSION
+        // -----------------------------------------------------------------------
+        let builderStep = 1;
+
+        function initBuilderForm() {
+            document.getElementById('field-recipient').value = state.recipient;
+            document.getElementById('field-sender').value = state.sender;
+            document.getElementById('field-age').value = state.age;
+            document.getElementById('field-scratch-reward').value = state.scratchReward;
+            document.getElementById('field-letter').value = state.letter;
+            updateLetterCount();
+
+            renderBalloonBuilderInputs();
+            renderStorefrontPhotoGrid();
+        }
+
+        function handleFormChange() {
+            state.recipient = document.getElementById('field-recipient').value.trim() || 'NIRUJA';
+            state.sender = document.getElementById('field-sender').value.trim() || 'Vishal';
+            state.age = document.getElementById('field-age').value.trim() || '23';
+            state.scratchReward = document.getElementById('field-scratch-reward').value.trim() || '1 Unlimited Dinner Date 🍨';
+            state.letter = document.getElementById('field-letter').value;
+            updateLetterCount();
+            syncDOM();
+        }
+
+        function updateLetterCount() {
+            const el = document.getElementById('letter-char-count');
+            if (el) el.textContent = `${state.letter.length} / 500`;
+        }
+
+        function chooseCake(flavor) {
+            state.cakeFlavor = flavor;
+            ['chocolate', 'strawberry', 'vanilla'].forEach(f => {
+                const card = document.getElementById(`cake-opt-${f}`);
+                if (!card) return;
+                const active = f === flavor;
+                card.className = active
+                    ? 'w-full text-left p-4 rounded-2xl bg-peach-50 border-2 border-terracotta-600 flex items-center gap-4 shadow-sm transition'
+                    : 'w-full text-left p-4 rounded-2xl bg-white border-2 border-peach-200 hover:border-peach-300 flex items-center gap-4 transition';
+            });
+            applyCakeColors(flavor);
+            playNote(659.25, 0.15);
+        }
+
+        function renderBalloonBuilderInputs() {
+            const list = document.getElementById('balloon-fields-list');
+            if (!list) return;
+            list.innerHTML = '';
+            state.balloons.forEach((msg, idx) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center gap-2.5 bg-cream p-3 rounded-2xl border border-peach-200';
+                row.innerHTML = `
+          <span class="text-lg">🎈</span>
+          <input type="text" maxlength="55" value="${msg.replace(/"/g, '&quot;')}"
+            oninput="state.balloons[${idx}] = this.value"
+            class="flex-1 bg-transparent text-xs sm:text-sm font-bold text-espresso-900 focus:outline-none" />
+          <span class="text-[10px] font-bold text-espresso-700/60">#${idx + 1}</span>
+        `;
+                list.appendChild(row);
+            });
+        }
+
+        function setBalloonSpark(text) {
+            state.balloons[4] = text;
+            renderBalloonBuilderInputs();
+            playNote(587.33, 0.15);
+        }
+
+        // Client-side Canvas Image Compression (<1080px, JPEG 0.8 quality)
+        function compressImageFile(file) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const maxDim = 1080;
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxDim || h > maxDim) {
+                            if (w > h) {
+                                h = Math.round((h * maxDim) / w);
+                                w = maxDim;
+                            } else {
+                                w = Math.round((w * maxDim) / h);
+                                h = maxDim;
+                            }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+                        canvas.toBlob((blob) => resolve({ dataUrl, blob }), 'image/jpeg', 0.8);
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function onUploadMemories(e) {
+            const files = Array.from(e.target.files || []).slice(0, 5);
+            for (const file of files) {
+                const { dataUrl, blob } = await compressImageFile(file);
+                state.memories.unshift({
+                    caption: `${state.recipient} & ${state.sender} 💖`,
+                    bg: '',
+                    emoji: '📸',
+                    imgData: dataUrl,
+                    fileBlob: blob
+                });
+                if (state.memories.length > 5) state.memories.pop();
+            }
+            renderStorefrontPhotoGrid();
+            playNote(783.99, 0.2);
+            showToast(`📸 Optimized ${files.length} photo(s) for fast cloud loading!`);
+        }
+
+        function renderStorefrontPhotoGrid() {
+            const grid = document.getElementById('storefront-photo-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            state.memories.forEach((m, idx) => {
+                const box = document.createElement('div');
+                box.className = 'bg-cream p-2 rounded-xl border border-peach-200 space-y-1.5';
+                const thumb = m.imgData
+                    ? `<img src="${m.imgData}" class="w-full h-20 object-cover rounded-lg" />`
+                    : `<div class="w-full h-20 rounded-lg flex items-center justify-center text-2xl" style="background:${m.bg}">${m.emoji}</div>`;
+                box.innerHTML = `
+          ${thumb}
+          <input type="text" value="${m.caption.replace(/"/g, '&quot;')}"
+            oninput="state.memories[${idx}].caption = this.value"
+            class="w-full text-[11px] font-bold text-espresso-900 bg-white px-2 py-1 rounded border border-peach-200 focus:outline-none" />
+        `;
+                grid.appendChild(box);
+            });
+        }
+
+        const letterSparks = [
+            `I keep thinking about how lucky I got with you. You have seen me at my worst and stayed anyway, and I do not say thank you nearly enough for that 🤍 This year, I hope life is gentle with you... Happy 23rd Birthday!`,
+            `Every year I try to find the perfect words and every year I fall short, so here is the honest version. You make my most ordinary days feel worth celebrating. Happy Birthday! Forever yours.`
+        ];
+
+        function useLetterTemplate(idx) {
+            document.getElementById('field-letter').value = letterSparks[idx];
+            handleFormChange();
+            playNote(587.33, 0.2);
+        }
+
+        function setBuilderStep(step) {
+            builderStep = step;
+            document.querySelectorAll('.builder-panel').forEach((p, idx) => {
+                p.classList.toggle('hidden', idx + 1 !== step);
+            });
+            document.querySelectorAll('.step-pill').forEach((pill, idx) => {
+                pill.className = idx + 1 === step
+                    ? 'step-pill py-2 px-1 rounded-xl text-[11px] sm:text-xs font-extrabold bg-terracotta-600 text-white shadow-sm transition'
+                    : 'step-pill py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-white/80 text-espresso-800 hover:bg-white transition';
+            });
+
+            document.getElementById('btn-step-back').classList.toggle('hidden', step === 1);
+            document.getElementById('btn-step-next').textContent = step === 5
+                ? `Bake the Magic & Preview (${state.recipient}) ✨ →`
+                : 'Continue →';
+        }
+
+        function navigateBuilder(dir) {
+            const next = builderStep + dir;
+            if (next >= 1 && next <= 5) {
+                setBuilderStep(next);
+            } else if (next > 5) {
+                handleFormChange();
+                switchAppMode('preview');
+            }
+        }
+
+        // Coupon Code Logic (FIRST50 -> ₹49)
+        function applyCouponCode() {
+            const code = document.getElementById('coupon-input').value.trim().toUpperCase();
+            const fb = document.getElementById('coupon-feedback');
+            fb.classList.remove('hidden');
+
+            if (code === 'FIRST50' || code === 'LOVE50') {
+                state.price = 49;
+                state.promoCode = code;
+                fb.className = 'text-xs font-bold text-emerald-700 -mt-3';
+                fb.textContent = '🎉 Coupon applied! 50% OFF — Special price ₹49 unlocked!';
+                playNote(783.99, 0.25);
+            } else {
+                state.price = 99;
+                state.promoCode = '';
+                fb.className = 'text-xs font-bold text-terracotta-600 -mt-3';
+                fb.textContent = 'Invalid code. Try FIRST50 for 50% off ₹99!';
+            }
+
+            document.getElementById('display-price').textContent = `₹${state.price}`;
+            document.getElementById('cta-price').textContent = `₹${state.price}`;
+            document.getElementById('modal-payable-amount').textContent = `₹${state.price}`;
+            document.getElementById('btn-pay-amt').textContent = `₹${state.price}`;
+        }
+
+        // -----------------------------------------------------------------------
+        // 15. SUPABASE + RAZORPAY LIVE CHECKOUT (With Instant Demo Fallback)
+        // -----------------------------------------------------------------------
+        function buildDemoShareURL() {
+            const url = new URL(window.location.href.split('?')[0]);
+            url.searchParams.set('mode', 'preview');
+            url.searchParams.set('to', state.recipient);
+            url.searchParams.set('from', state.sender);
+            url.searchParams.set('age', state.age);
+            url.searchParams.set('cake', state.cakeFlavor);
+            url.searchParams.set('gift', state.scratchReward);
+            url.searchParams.set('letter', state.letter);
+            url.searchParams.set('b', encodeURIComponent(JSON.stringify(state.balloons)));
+            return url.toString();
+        }
+
+        async function initiatePurchaseFlow() {
+            handleFormChange();
+
+            // If Supabase backend is NOT configured yet, open Instant Demo Checkout Modal
+            if (!supabaseClient) {
+                document.getElementById('checkout-step-pay').classList.remove('hidden');
+                document.getElementById('checkout-step-success').classList.add('hidden');
+                document.getElementById('checkout-modal').classList.remove('hidden');
+                return;
+            }
+
+            // LIVE SUPABASE + RAZORPAY FLOW
+            const btn = document.getElementById('btn-main-checkout');
+            const origHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span>⏳ Uploading Photos &amp; Creating Order...</span>';
+
+            try {
+                const cleanName = state.recipient.toLowerCase().replace(/[^a-z0-9]/g, '') || 'celebration';
+                const slug = `${cleanName}-${Math.random().toString(36).slice(2, 6)}`;
+
+                // 1. Upload compressed user photos to Supabase Storage bucket 'card-photos'
+                const uploadedPhotos = [];
+                for (let i = 0; i < state.memories.length; i++) {
+                    const mem = state.memories[i];
+                    if (mem.fileBlob) {
+                        const path = `${slug}/${Date.now()}-${i}.jpg`;
+                        const { error: upErr } = await supabaseClient.storage
+                            .from('card-photos')
+                            .upload(path, mem.fileBlob, { contentType: 'image/jpeg' });
+
+                        if (!upErr) {
+                            const { data: pub } = supabaseClient.storage.from('card-photos').getPublicUrl(path);
+                            uploadedPhotos.push({ url: pub.publicUrl, caption: mem.caption });
+                        }
+                    }
+                }
+
+                // 2. Insert PENDING card record into Supabase 'cards' table
+                const { data: cardRow, error: insErr } = await supabaseClient
+                    .from('cards')
+                    .insert({
+                        slug,
+                        recipient_name: state.recipient,
+                        sender_name: state.sender,
+                        turning_age: state.age,
+                        cake_flavor: state.cakeFlavor,
+                        balloon_notes: state.balloons,
+                        scratch_reward: state.scratchReward,
+                        photo_urls: uploadedPhotos,
+                        letter_text: state.letter,
+                        status: 'PENDING'
+                    })
+                    .select('id')
+                    .single();
+
+                if (insErr) throw insErr;
+
+                // 3. Call Supabase Edge Function 'create-order' to generate Razorpay order
+                const { data: orderData, error: fnErr } = await supabaseClient.functions.invoke('create-order', {
+                    body: { cardId: cardRow.id, promoCode: state.promoCode }
+                });
+
+                if (fnErr || !orderData?.orderId) {
+                    throw new Error(fnErr?.message || 'Could not initialize Razorpay order');
+                }
+
+                // 4. Launch Razorpay UPI/Card Checkout Modal
+                const rzp = new window.Razorpay({
+                    key: orderData.keyId || platformConfig.RAZORPAY_KEY_ID,
+                    amount: orderData.amount,
+                    currency: 'INR',
+                    name: 'OurMoments Studio',
+                    description: `Interactive Birthday Card for ${state.recipient}`,
+                    order_id: orderData.orderId,
+                    prefill: {
+                        contact: document.getElementById('whatsapp-number').value.trim()
+                    },
+                    handler: async function (response) {
+                        showToast('⏳ Verifying payment signature...');
+                        const { data: verifyRes, error: verErr } = await supabaseClient.functions.invoke('verify-payment', {
+                            body: response
+                        });
+
+                        if (!verErr && verifyRes?.success) {
+                            const permanentUrl = `${window.location.origin}/?c=${verifyRes.slug}`;
+                            document.getElementById('generated-share-url').value = permanentUrl;
+                            document.getElementById('checkout-step-pay').classList.add('hidden');
+                            document.getElementById('checkout-step-success').classList.remove('hidden');
+                            document.getElementById('checkout-modal').classList.remove('hidden');
+                            playBirthdaySong();
+                            launchParticles(fxCanvas.width / 2, fxCanvas.height * 0.4, 70, true);
+                        } else {
+                            showToast('⚠️ Payment verification pending. Please contact support with your Payment ID.');
+                        }
+                    },
+                    theme: { color: '#C85228' }
+                });
+
+                rzp.open();
+            } catch (err) {
+                console.error(err);
+                showToast(`⚠️ ${err.message || 'Backend connection error. Check Platform Config.'}`);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = origHTML;
+            }
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').classList.add('hidden');
+        }
+
+        function completeSimulatedPayment() {
+            const btn = document.getElementById('btn-confirm-upi');
+            btn.textContent = '⏳ Verifying UPI Payment...';
+            setTimeout(() => {
+                btn.innerHTML = `✅ Complete Payment (<span id="btn-pay-amt">₹${state.price}</span>) &amp; Generate Link`;
+                document.getElementById('checkout-step-pay').classList.add('hidden');
+                document.getElementById('checkout-step-success').classList.remove('hidden');
+                document.getElementById('generated-share-url').value = buildDemoShareURL();
+                playBirthdaySong();
+                launchParticles(fxCanvas.width / 2, fxCanvas.height * 0.4, 65, true);
+            }, 800);
+        }
+
+        function copyGeneratedLink() {
+            const input = document.getElementById('generated-share-url');
+            input.select();
+            document.execCommand('copy');
+            if (navigator.clipboard) navigator.clipboard.writeText(input.value).catch(() => { });
+            const btn = document.getElementById('btn-copy-modal-link');
+            btn.textContent = '✅ Copied!';
+            showToast('📋 Surprise link copied to clipboard!');
+            setTimeout(() => { btn.textContent = '📋 Copy Link'; }, 2500);
+        }
+
+        function shareViaWhatsApp() {
+            const link = document.getElementById('generated-share-url').value;
+            const text = encodeURIComponent(`Happy Birthday ${state.recipient}! 🎂✨ I made a special interactive surprise just for you. Open it here: ${link}`);
+            window.open(`https://wa.me/?text=${text}`, '_blank');
+        }
+
+        // -----------------------------------------------------------------------
+        // 16. RAZORPAY KYC COMPLIANCE LEGAL MODALS
+        // -----------------------------------------------------------------------
+        const legalContent = {
+            contact: {
+                title: 'Contact Us',
+                html: `
+          <p><strong>OurMoments Studio</strong> is operated from Pune, Maharashtra, India.</p>
+          <p>For order assistance, custom domain inquiries, or payment support, reach out to us:</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Support Email:</strong> er.vishalpatilrcp155@gmail.com</li>
+            <li><strong>WhatsApp Helpdesk:</strong> +91 98765 43210 (Mon–Sun, 10:00 AM – 8:00 PM IST)</li>
+            <li><strong>Location:</strong> Pune, Maharashtra 411001, India</li>
+          </ul>
+        `
+            },
+            privacy: {
+                title: 'Privacy Policy',
+                html: `
+          <p>We respect your privacy and handle all personal memories with strict confidentiality.</p>
+          <p><strong>1. Data We Collect:</strong> Recipient &amp; sender names, custom birthday messages, optional WhatsApp contact number for link delivery, and uploaded memory photographs.</p>
+          <p><strong>2. How We Use Your Data:</strong> Your text and compressed photos are stored securely on Supabase cloud infrastructure solely to render your private birthday celebration link. We never sell, rent, or publicly index private greeting links.</p>
+          <p><strong>3. Payment Security:</strong> All ₹99 transactions are processed via Razorpay's PCI-DSS compliant gateway. We do not store card or UPI credentials on our servers.</p>
+        `
+            },
+            terms: {
+                title: 'Terms & Conditions',
+                html: `
+          <p>By using <strong>OurMoments Studio</strong>, you agree to the following terms:</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li>You confirm that you own or have permission to upload any photographs submitted to your custom card.</li>
+            <li>Content containing hate speech, harassment, or unlawful material is strictly prohibited and may be removed without notice.</li>
+            <li>Each paid link remains accessible online for a minimum of 12 months from creation.</li>
+          </ul>
+        `
+            },
+            refund: {
+                title: 'Refund & Cancellation Policy',
+                html: `
+          <p>Because each interactive celebration page is <strong>custom-built and generated instantaneously</strong> upon payment confirmation:</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>Digital Customization:</strong> Once a personalized link has been generated and delivered, orders are non-refundable and cannot be cancelled.</li>
+            <li><strong>Failed or Duplicate Payments:</strong> If an amount is debited from your bank/UPI account due to a network error without generating a link, a 100% automatic refund will be credited back to your original payment source within 5–7 business days.</li>
+          </ul>
+        `
+            }
+        };
+
+        function openLegalModal(type) {
+            const item = legalContent[type];
+            if (!item) return;
+            document.getElementById('legal-modal-title').textContent = item.title;
+            document.getElementById('legal-modal-body').innerHTML = item.html;
+            document.getElementById('legal-modal').classList.remove('hidden');
+        }
+
+        function closeLegalModal() {
+            document.getElementById('legal-modal').classList.add('hidden');
+        }
+
+        // -----------------------------------------------------------------------
+        // 17. BOOTSTRAP APPLICATION
+        // -----------------------------------------------------------------------
+        window.addEventListener('DOMContentLoaded', async () => {
+            loadPlatformConfig();
+            initBuilderForm();
+            syncDOM();
+            await hydrateCardFromURL();
+        });
+    </script>
+</body>
+
+</html>
